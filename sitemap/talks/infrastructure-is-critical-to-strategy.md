@@ -14,6 +14,6 @@ The Studio is a small, masters-level co-curricular program at Wharton. The Studi
 
 Numerous students both in person and in their course evaluations praised my presentation as being among the best class sessions they experienced at the School.
 
-The presentation: https://d299lnc6vz9c1y.cloudfront.net/ai-infrastructure-presentation/index.html
+The presentation: https://lafving.com/talks/infrastructure-is-critical-to-strategy/
 
 

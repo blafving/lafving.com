@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Infrastructure is Critical to Strategy</title>
+  <link rel="icon" type="image/png" href="/favicon/favicon-32.png">
+  <link rel="stylesheet" href="css/wharton.css">
+  <link rel="stylesheet" href="css/presentation.css">
+</head>
+<body>
+  <div class="presentation">
+    <!-- Navigation -->
+    <nav class="presentation__nav">
+      <button class="nav__prev" aria-label="Previous slide">←</button>
+      <div class="nav__counter">
+        <span class="nav__current" id="currentSlide">1</span>
+        <span class="nav__total">/<span class="total">32</span></span>
+      </div>
+      <button class="nav__next" aria-label="Next slide">→</button>
+    </nav>
+
+    <!-- Slides -->
+    <div class="presentation__slides">
+      <!-- Slide 1: Title -->
+      <section class="slide slide--title" data-slide="1">
+        <div class="slide__background"></div>
+        <div class="slide__content">
+          <h1 style="margin-bottom: 1.5rem; text-decoration: line-through; color: #FF6B6B; font-weight: 700;">hey ChatGPT deploy my prototype to the cloud</h1>
+          <h1>Infrastructure is Critical to <em>My</em> Strategy</h1>
+          <p class="slide__subtitle">Brandon Lafving</p>
+          <p class="slide__meta">Generative AI Lab | March 20, 2026</p>
+        </div>
+      </section>
+
+      <!-- Slide 2: Who Am I -->
+      <section class="slide slide--content" data-slide="2">
+        <div class="slide__header">
+          <h2>Nice to meet you. <span style="color: var(--color-bay-blue);">I'm Brandon :)</span></h2>
+        </div>
+        <div class="slide__content" style="display: flex; flex-direction: row; align-items: flex-start; gap: var(--spacing-xl);">
+          <div style="flex: 0 0 35%; display: flex; justify-content: center;">
+            <img src="images/New Profile square copy.png" alt="Brandon Lafving" style="width: 260px; height: 260px; border-radius: 12px; box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15); object-fit: cover;">
+          </div>
+          <div style="flex: 1;">
+            <div style="margin-bottom: var(--spacing-xl); padding: var(--spacing-lg); background-color: rgba(1, 31, 91, 0.08); border-left: 4px solid var(--color-penn-blue); border-radius: 6px;">
+              <h4 style="color: var(--color-penn-blue); margin: 0 0 var(--spacing-md) 0; font-size: 1.1rem; font-weight: 700;">Background</h4>
+              <ul style="line-height: 2.2; font-size: 0.95rem; color: #333; margin: 0; padding-left: 1.5rem;">
+                <li>Dallas, TX transplant</li>
+                <li>Top 32 Men's Epee Fencer, United States (1997-2000)</li>
+                <li>Princeton University – Comparative Literature (Spanish, Poetry, Lit Theory)</li>
+                <li>Career 1: Long-Form Content Writer</li>
+                <li>Career 2: IT Product Owner</li>
+                <li>Current: Sr. IT Project Leader, Wharton Computing (50% AI)</li>
+              </ul>
+            </div>
+            <div style="padding: var(--spacing-lg); background-color: rgba(197, 9, 59, 0.08); border-left: 4px solid var(--color-penn-red); border-radius: 6px;">
+              <h4 style="color: var(--color-penn-red); margin: 0 0 var(--spacing-md) 0; font-size: 1.1rem; font-weight: 700;">Interests</h4>
+              <ul style="line-height: 2.2; font-size: 0.95rem; color: #333; margin: 0; padding-left: 1.5rem;">
+                <li>Running</li>
+                <li>Poetry</li>
+                <li>Theory</li>
+                <li>Sci-Fi <span style="font-weight: 600;">(ESPECIALLY AGI)</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 3: Agenda -->
+      <section class="slide slide--content" data-slide="4">
+        <div class="slide__header">
+          <h2>Agenda</h2>
+        </div>
+        <div class="slide__content">
+          <ul class="agenda-list">
+            <li onclick="presentation.goToSlide(4)"><a href="#">Preparing Your Idea for Infrastructure Conversations</a></li>
+            <li onclick="presentation.goToSlide(7)"><a href="#">From Prototype to Product</a></li>
+            <li onclick="presentation.goToSlide(10)"><a href="#">API Strategy: Is Your Idea in Your Competition's App?</a></li>
+            <li onclick="presentation.goToSlide(13)"><a href="#">Cost, Architecture, and Your Profit Margin</a></li>
+            <li onclick="presentation.goToSlide(16)"><a href="#">Managing the Model Portfolio</a></li>
+            <li onclick="presentation.goToSlide(19)"><a href="#">Security, Contracts, and Governance</a></li>
+            <li onclick="presentation.goToSlide(22)"><a href="#">Infrastructure Impacts User Experience</a></li>
+            <li onclick="presentation.goToSlide(24)"><a href="#">Post-Training and Optimization</a></li>
+            <li onclick="presentation.goToSlide(26)"><a href="#">Day 0: What Do You Need?</a></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- SECTION 1: Preparing Your Idea -->
+      <!-- Slide 3: Section Divider -->
+      <section class="slide slide--section" data-slide="4">
+        <div class="slide__content">
+          <h2>Preparing Your Idea for Infrastructure Conversations</h2>
+        </div>
+      </section>
+
+      <!-- Slide 4: Local Success ≠ Global Success -->
+      <section class="slide slide--content" data-slide="5">
+        <div class="slide__header">
+          <h2>Local Success ≠ Global Success</h2>
+        </div>
+        <div class="slide__content">
+          <div style="margin-bottom: var(--spacing-xl); padding: var(--spacing-xl); background-color: #FFF3E0; border-left: 6px solid var(--color-penn-red); border-radius: 4px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);">
+            <p style="margin: 0 0 var(--spacing-md) 0; color: var(--color-penn-red); font-weight: 700; font-size: 1.3rem; text-transform: uppercase; letter-spacing: 0.5px;">Critical Question:</p>
+            <p style="margin: 0; font-size: 1.4rem; font-weight: 600; color: #333; line-height: 1.6;">What machine is computing for your user? <strong style="color: var(--color-penn-red); font-size: 1.5rem;">Not yours.</strong></p>
+          </div>
+          <div class="two-column">
+            <div class="column">
+              <h3 style="color: var(--color-penn-blue);">Your Local Demo</h3>
+              <ul style="line-height: 2;">
+                <li>Runs on your machine</li>
+                <li>Instant response</li>
+                <li>Data in your hands</li>
+                <li>Cost: your infrastructure</li>
+              </ul>
+            </div>
+            <div class="column">
+              <h3 style="color: var(--color-penn-red);">Global Product</h3>
+              <ul style="line-height: 2;">
+                <li>Runs where users are</li>
+                <li>Latency varies by region</li>
+                <li>Data compliance varies</li>
+                <li>Cost: scales with users</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 5: What Customers Actually Buy -->
+      <section class="slide slide--content" data-slide="6">
+        <div class="slide__header">
+          <h2>What Customers Actually Buy</h2>
+        </div>
+        <div class="slide__content">
+          <p style="font-size: 1.1rem; margin-bottom: var(--spacing-xl); color: var(--color-penn-blue);">They don't buy "a model." They buy:</p>
+          <div class="feature-grid">
+            <div class="feature-item">
+              <h4 style="color: var(--color-penn-red);">Uptime</h4>
+              <p>Your system works when they need it</p>
+            </div>
+            <div class="feature-item">
+              <h4 style="color: var(--color-penn-red);">Speed</h4>
+              <p>Response time matters for UX</p>
+            </div>
+            <div class="feature-item">
+              <h4 style="color: var(--color-penn-red);">Trust</h4>
+              <p>Your system handles their data safely</p>
+            </div>
+            <div class="feature-item">
+              <h4 style="color: var(--color-penn-red);">Consistency</h4>
+              <p>Reliable behavior across users and regions</p>
+            </div>
+            <div class="feature-item">
+              <h4 style="color: var(--color-penn-red);">Support</h4>
+              <p>Someone responds when things break</p>
+            </div>
+            <div class="feature-item">
+              <h4 style="color: var(--color-penn-red);">Price</h4>
+              <p>Economics that work for their use case</p>
+            </div>
+          </div>
+          <p style="margin-top: var(--spacing-xl); font-size: 0.95rem; color: var(--color-college-gray);">These are all implicated by user location: availability zones, regional rules, data practices.</p>
+        </div>
+      </section>
+
+      <!-- Slide 6: Get This Online -->
+      <section class="slide slide--content" data-slide="7">
+        <div class="slide__header">
+          <h2>Let's Get This Presentation Online!</h2>
+        </div>
+        <div class="slide__content" style="display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: var(--spacing-xl); max-width: 900px;">
+          <!-- Step 1 -->
+          <div style="width: 100%; padding: var(--spacing-xl); background-color: var(--color-marine-gray); border-radius: 8px; border-left: 4px solid var(--color-penn-blue);">
+            <div style="display: inline-block; width: 40px; height: 40px; background-color: var(--color-penn-blue); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.2rem; margin-bottom: var(--spacing-md);">1</div>
+            <h3 style="margin: var(--spacing-md) 0; color: var(--color-penn-blue);">Access AWS Cloud</h3>
+            <a href="https://aws.cloud.upenn.edu" target="_blank" style="display: inline-block; padding: 12px 28px; background-color: var(--color-penn-blue); color: white; text-decoration: none; border-radius: 6px; font-weight: 600; font-size: 1rem; transition: background-color 0.3s ease; margin-bottom: var(--spacing-md);">
+              Go to AWS Portal ↗
+            </a>
+            <p style="font-size: 0.9rem; color: #555; margin: var(--spacing-md) 0 0 0;">University-managed cloud infrastructure</p>
+            <p style="font-size: 0.85rem; color: var(--color-penn-red); margin: var(--spacing-md) 0 0 0; font-weight: 600;">Note: Not available for students</p>
+          </div>
+
+          <!-- Step 2 -->
+          <div style="width: 100%; padding: var(--spacing-xl); background-color: var(--color-marine-gray); border-radius: 8px; border-left: 4px solid var(--color-penn-red);">
+            <div style="display: inline-block; width: 40px; height: 40px; background-color: var(--color-penn-red); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.2rem; margin-bottom: var(--spacing-md);">2</div>
+            <h3 style="margin: var(--spacing-md) 0; color: var(--color-penn-red);">View Live Presentation</h3>
+            <a href="https://lafving.com/talks/infrastructure-is-critical-to-strategy/" target="_blank" style="display: inline-block; padding: 12px 28px; background-color: var(--color-penn-red); color: white; text-decoration: none; border-radius: 6px; font-weight: 600; font-size: 1rem; transition: background-color 0.3s ease; margin-bottom: var(--spacing-md);">
+              Open Live Site ↗
+            </a>
+            <p style="font-size: 0.9rem; color: #555; margin: var(--spacing-md) 0 0 0;">View the presentation hosted on CloudFront</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: Prototype to Product -->
+      <!-- Slide 7: Section Divider -->
+      <section class="slide slide--section" data-slide="8">
+        <div class="slide__content">
+          <h2>From Prototype to Product</h2>
+        </div>
+      </section>
+
+      <!-- Slide 8: The Shift -->
+      <section class="slide slide--content" data-slide="9">
+        <div class="slide__header">
+          <h2>The Shift in Priorities</h2>
+        </div>
+        <div class="slide__content">
+          <div class="comparison-box">
+            <div class="comparison-half" style="border-right: 2px solid var(--color-marine-gray);">
+              <h3 style="color: var(--color-penn-blue);">Local Prototype</h3>
+              <p style="font-weight: 600; color: var(--color-penn-red); margin-bottom: var(--spacing-lg);">Optimizes for:</p>
+              <ul style="line-height: 1.8;">
+                <li>Speed of experimentation</li>
+                <li>Feature velocity</li>
+                <li>Proof of concept</li>
+              </ul>
+            </div>
+            <div class="comparison-half">
+              <h3 style="color: var(--color-penn-blue);">Cloud Product</h3>
+              <p style="font-weight: 600; color: var(--color-penn-red); margin-bottom: var(--spacing-lg);">Optimizes for:</p>
+              <ul style="line-height: 1.8;">
+                <li>Reliability & uptime</li>
+                <li>Security & compliance</li>
+                <li>Cost efficiency</li>
+                <li>Observability & supportability</li>
+                <li>Scalability</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 8: Seven Critical Questions -->
+      <section class="slide slide--content" data-slide="10">
+        <div class="slide__header">
+          <h2>Seven Critical Questions</h2>
+        </div>
+        <div class="slide__content">
+          <ol style="line-height: 2; font-size: 1rem;">
+            <li>Who is this for?</li>
+            <li>What happens when <strong>10 people</strong> use it? <strong>1,000?</strong> <strong>100,000?</strong></li>
+            <li>What <strong>data enters</strong> the system?</li>
+            <li>Where does the <strong>data go?</strong></li>
+            <li>What happens when the <strong>model fails?</strong></li>
+            <li>What happens when <strong>usage spikes?</strong></li>
+            <li>Who gets <strong>paged</strong> when the app breaks?</li>
+          </ol>
+          <div style="margin-top: var(--spacing-xl); padding: var(--spacing-lg); background-color: rgba(197, 9, 59, 0.1); border-left: 4px solid var(--color-penn-red); border-radius: 4px;">
+            <p style="margin: 0; color: var(--color-penn-blue); font-weight: 600;">Role: Solutions Architect / Technical Lead</p>
+            <p style="margin: var(--spacing-md) 0 0 0; font-size: 0.95rem;">Designs first production-ready version. Decides what runs locally, in browser, on-device, or in cloud.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: API Strategy -->
+      <!-- Slide 9: Section Divider -->
+      <section class="slide slide--section" data-slide="12">
+        <div class="slide__content">
+          <h2>Is your idea actually running inside a competitor's app?</h2>
+        </div>
+      </section>
+
+      <!-- Slide 10: API Constraints -->
+      <section class="slide slide--content" data-slide="12">
+        <div class="slide__header">
+          <h2>Relying on External APIs</h2>
+        </div>
+        <div class="slide__content">
+          <p style="margin-bottom: var(--spacing-lg); color: var(--color-penn-blue); font-weight: 600;">Customer-facing requirements your API must support:</p>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-lg); margin-bottom: var(--spacing-xl);">
+            <div style="padding: var(--spacing-lg); background-color: var(--color-marine-gray); border-radius: 4px;">
+              <p style="margin: 0; font-weight: 600; color: var(--color-penn-red); margin-bottom: var(--spacing-md);">Technical</p>
+              <ul style="margin: 0; padding-left: 1.5rem; line-height: 1.8; font-size: 0.95rem;">
+                <li>API access</li>
+                <li>Logging & monitoring</li>
+                <li>Integration control</li>
+              </ul>
+            </div>
+            <div style="padding: var(--spacing-lg); background-color: var(--color-marine-gray); border-radius: 4px;">
+              <p style="margin: 0; font-weight: 600; color: var(--color-penn-red); margin-bottom: var(--spacing-md);">Business</p>
+              <ul style="margin: 0; padding-left: 1.5rem; line-height: 1.8; font-size: 0.95rem;">
+                <li>Billing predictability</li>
+                <li>Service terms</li>
+                <li>Security review</li>
+              </ul>
+            </div>
+          </div>
+          <div style="padding: var(--spacing-lg); background-color: rgba(197, 9, 59, 0.1); border-left: 4px solid var(--color-penn-red); border-radius: 4px;">
+            <p style="margin: 0; font-weight: 600; color: var(--color-penn-blue);">Critical: Can you build a commercial workflow on top of this API?</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 11: API Questions -->
+      <section class="slide slide--content" data-slide="13">
+        <div class="slide__header">
+          <h2>Questions to Ask Before Committing</h2>
+        </div>
+        <div class="slide__content">
+          <ul style="line-height: 2.2; font-size: 1.05rem;">
+            <li><strong>Terms of use:</strong> Can you send customer data there?</li>
+            <li><strong>Commercial rights:</strong> Can you build on top of this?</li>
+            <li><strong>Monitoring:</strong> Can you track usage, latency, cost?</li>
+            <li><strong>Access control:</strong> Can you enforce who uses it?</li>
+            <li><strong>Vendor lock-in:</strong> What if they change pricing or shut down?</li>
+          </ul>
+          <div style="margin-top: var(--spacing-xl); padding: var(--spacing-lg); background-color: rgba(197, 9, 59, 0.1); border-left: 4px solid var(--color-penn-red); border-radius: 4px;">
+            <p style="margin: 0; color: var(--color-penn-blue); font-weight: 600;">Role: Platform Engineer / API Engineer</p>
+            <p style="margin: var(--spacing-md) 0 0 0; font-size: 0.95rem;">Implements retries, fallbacks, rate limits, observability. Moves from "demo glue" to durable service integration.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: Cost & Margins -->
+      <!-- Slide 12: Section Divider -->
+      <section class="slide slide--section" data-slide="14">
+        <div class="slide__content">
+          <h2>Architecture is your profit margin</h2>
+        </div>
+      </section>
+
+      <!-- Slide 13: The Cost Reality -->
+      <section class="slide slide--content" data-slide="15">
+        <div class="slide__header">
+          <h2>The Cost Reality at Scale</h2>
+        </div>
+        <div class="slide__content">
+          <div style="background-color: #f8f9fa; padding: var(--spacing-xl); border-radius: 8px; margin-bottom: var(--spacing-xl); text-align: center; border: 2px solid var(--color-penn-blue);">
+            <p style="margin: 0 0 var(--spacing-lg) 0; color: var(--color-penn-blue); font-weight: 600; font-size: 1.2rem;">AWS Pricing Calculator</p>
+            <a href="https://calculator.aws/#/" target="_blank" style="display: inline-block; padding: var(--spacing-md) var(--spacing-xl); background-color: var(--color-penn-blue); color: white; text-decoration: none; border-radius: 6px; font-weight: 700; font-size: 1.1rem; transition: all 0.3s ease;">
+              Open AWS Cost Estimator →
+            </a>
+            <p style="margin: var(--spacing-lg) 0 0 0; font-size: 0.9rem; color: #666;">Configure and estimate costs for your AI infrastructure</p>
+          </div>
+
+          <h3 style="color: var(--color-penn-blue); margin-bottom: var(--spacing-lg);">Cost Questions</h3>
+          <ul style="line-height: 2;">
+            <li>What is our <strong>cost per query?</strong></li>
+            <li>What happens if usage grows <strong>1000x?</strong></li>
+            <li>Which tasks truly require a <strong>frontier model?</strong></li>
+            <li>Which can be offloaded to <strong>smaller models or deterministic systems?</strong></li>
+            <li>What can be <strong>cached, batched, routed, or precomputed?</strong></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Slide 14: Optimization Example -->
+      <section class="slide slide--content" data-slide="16">
+        <div class="slide__header">
+          <h2>Real Example: 35x Throughput Improvement</h2>
+        </div>
+        <div class="slide__content" style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;">
+          <img src="images/Rubin Vera impact on inference.jpg" alt="NVIDIA Groq 3 LPX Inference Accelerator" style="max-width: 100%; height: auto; border-radius: 4px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); margin-bottom: var(--spacing-lg);">
+          <a href="https://developer.nvidia.com/blog/inside-nvidia-groq-3-lpx-the-low-latency-inference-accelerator-for-the-nvidia-vera-rubin-platform/" target="_blank" style="display: inline-block; padding: 12px 24px; background-color: var(--color-penn-blue); color: white; text-decoration: none; border-radius: 6px; font-weight: 600; font-size: 1rem; transition: background-color 0.3s ease;">
+            Read NVIDIA Blog Post ↗
+          </a>
+          <a href="https://www.youtube.com/watch?v=jw_o0xr8MWU" target="_blank" style="display: inline-block; padding: 10px 20px; background-color: rgba(197, 9, 59, 0.15); color: var(--color-penn-red); text-decoration: none; border: 2px solid var(--color-penn-red); border-radius: 6px; font-weight: 500; font-size: 0.95rem; margin-top: var(--spacing-lg); transition: all 0.3s ease;">
+            Watch NVIDIA GTC 26 Keynote →
+          </a>
+        </div>
+      </section>
+
+      <!-- SECTION 5: Model Portfolio -->
+      <!-- Slide 15: Section Divider -->
+      <section class="slide slide--section" data-slide="17">
+        <div class="slide__content">
+          <h2>Managing the Model Portfolio</h2>
+        </div>
+      </section>
+
+      <!-- Slide 16: Model Types -->
+      <section class="slide slide--content" data-slide="18">
+        <div class="slide__header">
+          <h2>Model Types & Selection</h2>
+        </div>
+        <div class="slide__content">
+          <div class="two-column">
+            <div class="column">
+              <h3 style="color: var(--color-penn-blue);">Private Models</h3>
+              <ul style="line-height: 2;">
+                <li>OpenAI (GPT-4, o1)</li>
+                <li>Anthropic (Claude)</li>
+                <li>Grok (xAI)</li>
+                <li>Others...</li>
+              </ul>
+              <p style="font-size: 0.9rem; color: var(--color-college-gray);">Proprietary, closed-source, via API</p>
+            </div>
+            <div class="column">
+              <h3 style="color: var(--color-penn-blue);">Open Models</h3>
+              <ul style="line-height: 2;">
+                <li>Llama (Meta)</li>
+                <li>Mistral</li>
+                <li>Phi (Microsoft)</li>
+                <li>Hugging Face ecosystem</li>
+              </ul>
+              <p style="font-size: 0.9rem; color: var(--color-college-gray);">Can run locally or self-hosted</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 17: Model Strategy -->
+      <section class="slide slide--content" data-slide="19">
+        <div class="slide__header">
+          <h2>Model Strategy Questions</h2>
+        </div>
+        <div class="slide__content">
+          <ul style="line-height: 2.2; font-size: 1rem; margin-bottom: var(--spacing-xl);">
+            <li>What is the <strong>smallest model</strong> that solves the problem?</li>
+            <li>Can I break the problem into <strong>smaller pieces?</strong></li>
+            <li>Which tasks are <strong>reasoning-heavy?</strong></li>
+            <li>Which are <strong>classification or transformation?</strong></li>
+            <li>Which should run <strong>asynchronously?</strong></li>
+            <li>Which should run <strong>on-device?</strong></li>
+          </ul>
+
+          <div style="background-color: var(--color-marine-gray); padding: var(--spacing-lg); border-radius: 4px; margin-bottom: var(--spacing-xl);">
+            <p style="margin: 0; font-weight: 600; color: var(--color-penn-blue);">Talk to Your Marketer!</p>
+            <p style="margin: var(--spacing-md) 0 0 0; font-size: 0.95rem;">Infrastructure connects to user personas. Privacy → on-device. Mobile-first → routing matters. Enterprise → architecture matters.</p>
+          </div>
+
+          <div style="padding: var(--spacing-lg); background-color: rgba(197, 9, 59, 0.1); border-left: 4px solid var(--color-penn-red); border-radius: 4px;">
+            <p style="margin: 0; color: var(--color-penn-blue); font-weight: 600;">Role: ML Engineer / Applied AI Engineer</p>
+            <p style="margin: var(--spacing-md) 0 0 0; font-size: 0.95rem;">Avoids expensive overuse of large models.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 6: Security & Governance -->
+      <!-- Slide 18: Section Divider -->
+      <section class="slide slide--section" data-slide="20">
+        <div class="slide__content">
+          <h2>Security, Contracts, Accountability, and Governance</h2>
+        </div>
+      </section>
+
+      <!-- Slide 19: Why Humans Matter -->
+      <section class="slide slide--content" data-slide="21">
+        <div class="slide__header">
+          <h2>Why Humans Matter</h2>
+        </div>
+        <div class="slide__content" style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-xl); align-items: start;">
+          <div>
+            <div style="margin-bottom: var(--spacing-xl);">
+              <div style="padding: var(--spacing-lg); background-color: var(--color-marine-gray); border-radius: 4px; margin-bottom: var(--spacing-lg);">
+                <p style="margin: 0; font-size: 1.1rem; font-weight: 600; color: var(--color-penn-blue);">Humans say:</p>
+                <p style="margin: var(--spacing-md) 0 0 0; font-size: 1rem; color: var(--color-night-street);">"No... but here's a different approach"</p>
+              </div>
+
+              <div style="padding: var(--spacing-lg); background-color: var(--color-marine-gray); border-radius: 4px;">
+                <p style="margin: 0; font-size: 1.1rem; font-weight: 600; color: var(--color-penn-blue);">Humans make:</p>
+                <p style="margin: var(--spacing-md) 0 0 0; font-size: 1rem; color: var(--color-night-street);">Decisions about risk, tradeoffs, and intentionality</p>
+              </div>
+            </div>
+
+            <p style="margin-bottom: var(--spacing-xl); font-size: 0.95rem; color: var(--color-college-gray);">Infrastructure requires <strong>human intentionality</strong> (Reference: <a href="https://plato.stanford.edu/entries/chinese-room/" target="_blank" style="color: var(--color-penn-red); text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">John Searle's Chinese Room <span style="font-size: 1.1em;">→</span></a>)</p>
+
+            <div style="padding: var(--spacing-lg); background-color: rgba(197, 9, 59, 0.1); border-left: 4px solid var(--color-penn-red); border-radius: 4px;">
+              <p style="margin: 0; font-weight: 600; color: var(--color-penn-blue);">Decisions requiring human judgment:</p>
+              <ul style="margin: var(--spacing-md) 0 0 1.5rem; padding-left: 1.5rem;">
+                <li style="line-height: 1.6;">Vendor review & data handling rules</li>
+                <li style="line-height: 1.6;">Model/provider contracts</li>
+                <li style="line-height: 1.6;">Access control & retention policies</li>
+                <li style="line-height: 1.6;">Auditability & incident response</li>
+              </ul>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; align-items: center; justify-content: flex-start;">
+            <img src="images/chinese_room_cartoon.png" alt="Chinese Room illustration" style="width: 100%; height: auto; border-radius: 4px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); margin-bottom: var(--spacing-lg);">
+            <p style="margin: 0; font-size: 0.85rem; color: var(--color-college-gray); font-style: italic;">Image generated with ChatGPT</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 20: Governance Questions -->
+      <section class="slide slide--content" data-slide="22">
+        <div class="slide__header">
+          <h2>Governance Questions</h2>
+        </div>
+        <div class="slide__content">
+          <ul style="line-height: 2.2; font-size: 1.05rem;">
+            <li><strong>Risk:</strong> Who owns model risk?</li>
+            <li><strong>Approval:</strong> Who approves a new provider?</li>
+            <li><strong>Data:</strong> What customer data are we storing?</li>
+            <li><strong>Explainability:</strong> Can we explain decisions?</li>
+            <li><strong>Accountability:</strong> Who is accountable when the system causes harm?</li>
+            <li><strong>Escalation:</strong> What are our escalation paths?</li>
+          </ul>
+
+          <div style="margin-top: var(--spacing-xl); padding: var(--spacing-lg); background-color: rgba(197, 9, 59, 0.1); border-left: 4px solid var(--color-penn-red); border-radius: 4px;">
+            <p style="margin: 0; color: var(--color-penn-blue); font-weight: 600;">Role: Security / Compliance / Governance Lead (CSO)</p>
+            <p style="margin: var(--spacing-md) 0 0 0; font-size: 0.95rem;">Answers "should we?" not just "can we?" Creates accountability structures as product matures.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 7: UX Impact -->
+      <!-- Slide 21: Section Divider -->
+      <section class="slide slide--section" data-slide="23">
+        <div class="slide__content">
+          <h2>Infrastructure Impacts User Experience</h2>
+        </div>
+      </section>
+
+      <!-- Slide 22: UX Example -->
+      <section class="slide slide--content" data-slide="24">
+        <div class="slide__header">
+          <h2>Example: Custom GPTs & Systems Design</h2>
+        </div>
+        <div class="slide__content">
+          <div style="margin-bottom: var(--spacing-xl); text-align: center;">
+            <button onclick="window.open('https://chatgpt.com', '_blank')" style="padding: 12px 28px; background-color: var(--color-penn-blue); color: white; border: none; border-radius: 6px; font-weight: 600; font-size: 1rem; cursor: pointer; transition: background-color 0.3s ease;">
+              Open ChatGPT →
+            </button>
+          </div>
+          <div style="margin-bottom: var(--spacing-xl);">
+            <p style="margin-bottom: var(--spacing-lg); color: var(--color-penn-blue); font-weight: 600;">When you see failures like file upload limitations or custom instructions not persisting:</p>
+          </div>
+
+          <div style="background-color: var(--color-marine-gray); padding: var(--spacing-lg); border-radius: 4px; margin-bottom: var(--spacing-xl);">
+            <p style="margin: 0; font-weight: 600; color: var(--color-night-street);">This is NOT a prompt issue.</p>
+            <p style="margin: var(--spacing-md) 0 0 0; color: var(--color-night-street);">It's a systems design issue spanning:</p>
+            <ul style="margin: var(--spacing-md) 0 0 1.5rem; padding-left: 1.5rem; line-height: 1.8;">
+              <li>Orchestration</li>
+              <li>Security boundaries</li>
+              <li>Tool permissions</li>
+              <li>State management</li>
+              <li>Fallback logic</li>
+              <li>Product testing</li>
+            </ul>
+          </div>
+
+          <div style="padding: var(--spacing-lg); background: linear-gradient(135deg, rgba(1, 31, 91, 0.05) 0%, rgba(197, 9, 59, 0.05) 100%); border-radius: 4px;">
+            <p style="margin: 0; font-size: 1.05rem; font-weight: 600; color: var(--color-penn-blue);">The Principle:</p>
+            <p style="margin: var(--spacing-md) 0 0 0; font-size: 1rem;">Great infrastructure supports great code, but more importantly, it supports <strong>unpredictable user behavior.</strong></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 8: Post-Training -->
+      <!-- Slide 23: Section Divider -->
+      <section class="slide slide--section" data-slide="25">
+        <div class="slide__content">
+          <h2>Post-Training, Optimization, and Hidden Costs</h2>
+        </div>
+      </section>
+
+      <!-- Slide 24: Optimization Tradeoffs -->
+      <section class="slide slide--content" data-slide="26">
+        <div class="slide__header">
+          <h2>The Cost of Cost Reduction</h2>
+        </div>
+        <div class="slide__content">
+          <div style="margin-bottom: var(--spacing-xl);">
+            <div style="padding: var(--spacing-lg); background: linear-gradient(135deg, rgba(1, 31, 91, 0.05) 0%, rgba(197, 9, 59, 0.05) 100%); border-radius: 4px; margin-bottom: var(--spacing-lg);">
+              <p style="margin: 0; font-weight: 600; color: var(--color-penn-blue);">Post-training, quantization, specialization reduce cost BUT:</p>
+              <p style="margin: var(--spacing-md) 0 0 0; font-size: 1rem;">Increase operational complexity and require specialized talent</p>
+            </div>
+          </div>
+
+          <h3 style="color: var(--color-penn-blue); margin-bottom: var(--spacing-lg);">Post-Training Requirements</h3>
+          <ul style="line-height: 2; margin-bottom: var(--spacing-xl);">
+            <li><strong>Data</strong> - Can be limiting (check Hugging Face Datasets)</li>
+            <li><strong>Evaluation pipelines</strong> - Know if the model got better</li>
+            <li><strong>Benchmark discipline</strong> - Consistent testing</li>
+            <li><strong>Monitoring</strong> - Production performance</li>
+            <li><strong>MLOps maturity</strong> - Systems to manage lifecycle</li>
+          </ul>
+
+          <div style="padding: var(--spacing-lg); background-color: rgba(197, 9, 59, 0.1); border-left: 4px solid var(--color-penn-red); border-radius: 4px;">
+            <p style="margin: 0; color: var(--color-penn-blue); font-weight: 600;">Key Questions:</p>
+            <ul style="margin: var(--spacing-md) 0 0 0; padding-left: 1.5rem; line-height: 1.8;">
+              <li>Is the optimization worth the engineering burden?</li>
+              <li>Do we have the evals to know if it improved?</li>
+              <li>Are we buying lower cost at expense of complexity?</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 9: Day 0 -->
+      <!-- Slide 25: Section Divider -->
+      <section class="slide slide--section" data-slide="27">
+        <div class="slide__content">
+          <h2>Day 0: What Do You Need?</h2>
+        </div>
+      </section>
+
+      <!-- Slide 26: Day 0 Summary -->
+      <section class="slide slide--content" data-slide="28">
+        <div class="slide__header">
+          <h2>You Don't Need Everything Yet</h2>
+        </div>
+        <div class="slide__content">
+          <div style="padding: var(--spacing-xl); background: linear-gradient(135deg, rgba(1, 31, 91, 0.05) 0%, rgba(197, 9, 59, 0.05) 100%); border-radius: 4px; margin-bottom: var(--spacing-xl); text-align: center;">
+            <p style="margin: 0; color: var(--color-college-gray); font-size: 0.95rem; margin-bottom: var(--spacing-md);">You do NOT need a giant infrastructure team on Day 0.</p>
+            <p style="margin: 0; font-size: 1.3rem; font-weight: 700; color: var(--color-penn-blue);">But you DO need to ask infrastructure-grade questions.</p>
+          </div>
+
+          <h3 style="color: var(--color-penn-blue); margin-bottom: var(--spacing-lg);">The Seven Critical Questions</h3>
+          <ol style="line-height: 2.2; font-size: 0.95rem;">
+            <li>Who is the user, and what <strong>environment</strong> are they in?</li>
+            <li>Which tasks require a <strong>frontier model</strong>, and which do not?</li>
+            <li>What is our <strong>cost per request</strong> and per customer?</li>
+            <li>What <strong>data</strong> are we handling, and what are the risks?</li>
+            <li>What happens when the <strong>model is wrong?</strong></li>
+            <li>Who is <strong>accountable</strong> when the system fails?</li>
+            <li>What <strong>role do we need next?</strong></li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Slide 27: Role Cheatsheet Part 1 -->
+      <section class="slide slide--content" data-slide="29">
+        <div class="slide__header">
+          <h2>Role Cheatsheet (Early Stage)</h2>
+        </div>
+        <div class="slide__content">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-lg);">
+            <div style="padding: var(--spacing-lg); background-color: var(--color-marine-gray); border-radius: 4px;">
+              <h4 style="margin: 0 0 var(--spacing-md) 0; color: var(--color-penn-red);">Why Infrastructure Matters</h4>
+              <p style="margin: 0; font-size: 0.9rem; font-weight: 600; color: var(--color-penn-blue);">Founder / Product Owner</p>
+              <p style="margin: var(--spacing-md) 0 0 0; font-size: 0.85rem;">Defines what "must work" for users</p>
+            </div>
+            <div style="padding: var(--spacing-lg); background-color: var(--color-marine-gray); border-radius: 4px;">
+              <h4 style="margin: 0 0 var(--spacing-md) 0; color: var(--color-penn-red);">Prototype → Product</h4>
+              <p style="margin: 0; font-size: 0.9rem; font-weight: 600; color: var(--color-penn-blue);">Solutions Architect</p>
+              <p style="margin: var(--spacing-md) 0 0 0; font-size: 0.85rem;">Designs production-ready version</p>
+            </div>
+            <div style="padding: var(--spacing-lg); background-color: var(--color-marine-gray); border-radius: 4px;">
+              <h4 style="margin: 0 0 var(--spacing-md) 0; color: var(--color-penn-red);">API Strategy</h4>
+              <p style="margin: 0; font-size: 0.9rem; font-weight: 600; color: var(--color-penn-blue);">Platform Engineer</p>
+              <p style="margin: var(--spacing-md) 0 0 0; font-size: 0.85rem;">Durable service integration</p>
+            </div>
+            <div style="padding: var(--spacing-lg); background-color: var(--color-marine-gray); border-radius: 4px;">
+              <h4 style="margin: 0 0 var(--spacing-md) 0; color: var(--color-penn-red);">Cost & Profitability</h4>
+              <p style="margin: 0; font-size: 0.9rem; font-weight: 600; color: var(--color-penn-blue);">FinOps Lead / CTO</p>
+              <p style="margin: var(--spacing-md) 0 0 0; font-size: 0.85rem;">Connects design to burn rate</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 28: Role Cheatsheet Part 2 -->
+      <section class="slide slide--content" data-slide="30">
+        <div class="slide__header">
+          <h2>Role Cheatsheet (Growth Stage)</h2>
+        </div>
+        <div class="slide__content">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-lg);">
+            <div style="padding: var(--spacing-lg); background-color: var(--color-marine-gray); border-radius: 4px;">
+              <h4 style="margin: 0 0 var(--spacing-md) 0; color: var(--color-penn-red);">Model Strategy</h4>
+              <p style="margin: 0; font-size: 0.9rem; font-weight: 600; color: var(--color-penn-blue);">ML Engineer</p>
+              <p style="margin: var(--spacing-md) 0 0 0; font-size: 0.85rem;">Evaluates model fit by task</p>
+            </div>
+            <div style="padding: var(--spacing-lg); background-color: var(--color-marine-gray); border-radius: 4px;">
+              <h4 style="margin: 0 0 var(--spacing-md) 0; color: var(--color-penn-red);">Security & Governance</h4>
+              <p style="margin: 0; font-size: 0.9rem; font-weight: 600; color: var(--color-penn-blue);">Security / Compliance Lead</p>
+              <p style="margin: var(--spacing-md) 0 0 0; font-size: 0.85rem;">Answers "should we?"</p>
+            </div>
+            <div style="padding: var(--spacing-lg); background-color: var(--color-marine-gray); border-radius: 4px;">
+              <h4 style="margin: 0 0 var(--spacing-md) 0; color: var(--color-penn-red);">Reliability</h4>
+              <p style="margin: 0; font-size: 0.9rem; font-weight: 600; color: var(--color-penn-blue);">AI Platform Engineer / SRE</p>
+              <p style="margin: var(--spacing-md) 0 0 0; font-size: 0.85rem;">Designs for real user behavior</p>
+            </div>
+            <div style="padding: var(--spacing-lg); background-color: var(--color-marine-gray); border-radius: 4px;">
+              <h4 style="margin: 0 0 var(--spacing-md) 0; color: var(--color-penn-red);">Optimization</h4>
+              <p style="margin: 0; font-size: 0.9rem; font-weight: 600; color: var(--color-penn-blue);">MLOps Engineer</p>
+              <p style="margin: var(--spacing-md) 0 0 0; font-size: 0.85rem;">Model deployment lifecycle</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 29: CEO/Founder Role -->
+      <section class="slide slide--content" data-slide="31">
+        <div class="slide__header">
+          <h2>The Founder's Role</h2>
+        </div>
+        <div class="slide__content">
+          <div style="padding: var(--spacing-xl); background: linear-gradient(135deg, rgba(1, 31, 91, 0.05) 0%, rgba(197, 9, 59, 0.05) 100%); border-radius: 4px; margin-bottom: var(--spacing-xl);">
+            <p style="margin: 0; font-size: 1.05rem; font-weight: 600; color: var(--color-penn-blue);">The CEO / Founder:</p>
+            <ul style="margin: var(--spacing-lg) 0 0 1.5rem; padding-left: 1.5rem; line-height: 2;">
+              <li>Makes informed tradeoffs across <strong>product, infrastructure, finance</strong></li>
+              <li>Does <strong>NOT</strong> need to know everything</li>
+              <li>Needs to know what questions to ask</li>
+              <li>Knows who to hire to answer them</li>
+            </ul>
+          </div>
+
+          <div style="padding: var(--spacing-lg); background-color: rgba(197, 9, 59, 0.1); border-left: 4px solid var(--color-penn-red); border-radius: 4px;">
+            <p style="margin: 0; font-size: 1rem; font-weight: 600; color: var(--color-penn-blue);">Infrastructure is Strategy.</p>
+            <p style="margin: var(--spacing-md) 0 0 0; font-size: 0.95rem;">Your decisions about cost, models, data handling, and governance define your competitive advantage.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 30: Thank You -->
+      <section class="slide slide--closing" data-slide="32">
+        <div class="slide__background"></div>
+        <div class="slide__content">
+          <h1 style="color: white;">Thank You</h1>
+          <p style="color: rgba(255,255,255,0.9); font-size: 1.3rem; margin-top: var(--spacing-xl);">Questions?</p>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="js/presentation.js"></script>
+</body>
+</html>
