@@ -1,23 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://lafving.com/</loc>
-    <lastmod>2026-04-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-  </url>
-
-  <url>
-    <loc>https://lafving.com/stories/</loc>
-    <lastmod>2026-06-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://lafving.com/prototypes/</loc>
-    <lastmod>2026-06-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
+  <url><loc>https://lafving.com/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://lafving.com/pages/about.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://lafving.com/pages/ideas.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://lafving.com/pages/products.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://lafving.com/pages/projects.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://lafving.com/pages/prototypes.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://lafving.com/pages/stories.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://lafving.com/pages/talks.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://lafving.com/pages/idea/async-ai-office-hours.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://lafving.com/pages/idea/bedrock-for-pms.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://lafving.com/pages/idea/claude-vs-codex-vs-opencode.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://lafving.com/pages/idea/shape-of-attention.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://lafving.com/pages/idea/slow-down-chatbot-build.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://lafving.com/pages/idea/thinking-with-machines.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://lafving.com/pages/product/attendance-class-recording.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://lafving.com/pages/product/facelect.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://lafving.com/pages/product/lecture-recall.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://lafving.com/pages/project/adieu-active-directory.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://lafving.com/pages/project/stratacache-digital-marketing.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://lafving.com/pages/prototype/research.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://lafving.com/pages/story/at-wharton.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://lafving.com/pages/story/catching-up-to-me.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://lafving.com/pages/story/dallas-to-princeton.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://lafving.com/pages/story/decade-of-writing.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://lafving.com/pages/story/fencer-to-product-owner.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://lafving.com/pages/story/what-im-looking-for.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://lafving.com/pages/story/what-it-takes.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://lafving.com/pages/talk/exploring-lecture-recall.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://lafving.com/pages/talk/failing-10x-at-ml.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://lafving.com/pages/talk/infrastructure-is-critical-to-strategy.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://lafving.com/pages/talk/slow-down-chatbot-build.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://lafving.com/pages/talk/wharton-genai-update.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://lafving.com/pages/talk/workshop-local-llms.html</loc><lastmod>2026-12-22</lastmod></url>
 </urlset>
