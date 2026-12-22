@@ -11,12 +11,12 @@ import html, pathlib, re
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://lafving.com"
 IMAGE = f"{SITE}/og-image.png"
-ALT = "Brandon Lafving, AI product owner and technical PM"
+ALT = "Brandon Lafving, AI product and project manager"
 START, END = "  <!-- link preview: scripts/add-meta.py -->\n", "  <!-- /link preview -->\n"
 OVERRIDES = {
     "pages/work.html": "Products, projects and prototypes by Brandon Lafving.",
     "pages/writing.html": "Stories and ideas by Brandon Lafving.",
-    "pages/about.html": "About Brandon Lafving — AI product owner at Wharton.",
+    "pages/about.html": "About Brandon Lafving — AI product and project manager at Wharton.",
 }
 
 

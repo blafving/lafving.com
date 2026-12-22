@@ -17,4 +17,4 @@ outcomes:
 
 # Facelect
 
-A custom, private elections application for Wharton. I took on the product when I arrived at Wharton in Fall, 2022. Of Wharton's 10 academic departments, only two used Facelect, and my goal was to expand usage and adoption. Working with one external developer and our infrastructure team, we interviewed key personnel in interested departments, then pushed two releases on a shoestring budget. Our efforts led to usage in two additional departments: Management and Operations, Information and Decisions, more than doubling adoption. 
+A custom, private elections application for Wharton. I took on the product when I arrived at Wharton in Fall, 2022. Of Wharton's 10 academic departments, only two used Facelect, and my goal was to expand usage and adoption. Working with one external developer and our infrastructure team, we interviewed key personnel in interested departments, then pushed two releases on a shoestring budget. Our efforts led to usage in two additional departments: Management and Operations, Information and Decisions, doubling adoption. 
