@@ -45,9 +45,8 @@ def describe(rel, page):
     raise SystemExit(f"{rel}: no description found; add one to OVERRIDES")
 
 
-for path in sorted((ROOT / "pages").rglob("*.html")):
-    rel = path.relative_to(ROOT).as_posix()
-    page = path.read_text(encoding="utf-8")
+def apply(rel, page):
+    """Return the page with its link-preview block added or refreshed."""
     page = re.sub(re.escape(START) + ".*?" + re.escape(END), "", page, flags=re.S)
     title = text(re.search(r"<title>(.*?)</title>", page, re.S)[1])
     title = re.sub(r" — \w+ \| Brandon Lafving$", "", title)
@@ -71,5 +70,13 @@ for path in sorted((ROOT / "pages").rglob("*.html")):
     )) + END
     page, n = re.subn(r"(</title>\n)", lambda m: m[1] + block, page, count=1)
     assert n == 1, rel
-    path.write_text(page, encoding="utf-8")
-    print(f"{rel}\n    {title}\n    {html.unescape(d)}")
+    return page
+
+
+if __name__ == "__main__":
+    for path in sorted((ROOT / "pages").rglob("*.html")):
+        old = path.read_text(encoding="utf-8")
+        new = apply(path.relative_to(ROOT).as_posix(), old)
+        if new != old:
+            path.write_text(new, encoding="utf-8")
+            print("updated", path.relative_to(ROOT))

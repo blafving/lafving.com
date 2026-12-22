@@ -1,12 +1,26 @@
 #!/usr/bin/env python3
-"""Generate child entry HTML pages from md files for lafving.com."""
+# /// script
+# dependencies = ["pyyaml", "markdown"]
+# ///
+"""Build the child pages in pages/<type>/ from the Markdown in sitemap/.
 
-import os
+  uv run scripts/generate-pages.py                    list pages that differ from their Markdown
+  uv run scripts/generate-pages.py story/at-wharton   write that page (several can be named)
+  uv run scripts/generate-pages.py --all              write every existing page that differs
+
+Link previews are added too. index.html and the parent pages (stories.html, ideas.html, ...)
+are edited by hand.
+"""
+
+import argparse
+import importlib.util
+import pathlib
 import re
+import sys
 import yaml
 import markdown
 
-BASE = "/Users/blafving/Dev/lafving.com"
+BASE = pathlib.Path(__file__).resolve().parent.parent
 PAGES = f"{BASE}/pages"
 SITEMAP = f"{BASE}/sitemap"
 
@@ -56,44 +70,129 @@ CSS = """
     .footer-links { display: flex; flex-wrap: wrap; gap: 12px 28px; }
     .footer-links a { font-family: var(--mono); font-size: 11px; color: var(--subdued); text-decoration: none; letter-spacing: 0.06em; transition: color 0.2s; }
     .footer-links a:hover { color: var(--muted); }
-    @media (max-width: 680px) { nav { padding: 0 20px; } .child-page { padding: 56px 20px; } footer { padding: 20px; } }
+    @media (max-width: 900px) { nav { padding: 0 24px; } .nav-links { gap: 24px; } }
+    @media (max-width: 680px) { .child-page { padding: 56px 20px; } footer { padding: 20px; } }
+
+
+    /* ── Mobile nav / hamburger ─────────────────────────────── */
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 22px;
+      height: 16px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      z-index: 101;
+    }
+    .nav-toggle span {
+      display: block;
+      width: 100%;
+      height: 1.5px;
+      background: var(--muted);
+      border-radius: 1px;
+      transition: background 0.2s, transform 0.25s, opacity 0.2s;
+      transform-origin: center;
+    }
+    .nav-toggle:hover span { background: var(--cyan); }
+    #site-nav.nav-open .nav-toggle span:nth-child(1) { transform: translateY(7.25px) rotate(45deg); background: var(--cyan); }
+    #site-nav.nav-open .nav-toggle span:nth-child(2) { opacity: 0; }
+    #site-nav.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-7.25px) rotate(-45deg); background: var(--cyan); }
+    #site-nav.nav-open .nav-links { display: flex; }
+    @media (max-width: 768px) {
+      .nav-toggle { display: flex; }
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 60px;
+        left: 0; right: 0;
+        background: rgba(13,16,20,0.97);
+        backdrop-filter: blur(20px);
+        border-bottom: 0.5px solid var(--border);
+        padding: 16px 0 24px;
+        gap: 0;
+        list-style: none;
+      }
+      .nav-links li { width: 100%; }
+      .nav-links a {
+        display: block;
+        padding: 12px 24px;
+        font-size: 12px;
+        letter-spacing: 0.12em;
+        color: var(--muted);
+        text-decoration: none;
+        transition: color 0.2s, background 0.2s;
+      }
+      .nav-links a:hover {
+        color: var(--cyan);
+        background: var(--cyan-dim);
+      }
+    }
+
 """
 
-NAV_HTML = """  <nav>
-    <a class="nav-logo" href="../index.html">LAFVING.COM</a>
+NAV_HTML = """  <nav id="site-nav">
+    <a class="nav-logo" href="/">LAFVING.COM</a>
     <ul class="nav-links">
-      <li><a href="about.html">about</a></li>
-      <li><a href="products.html">products</a></li>
-      <li><a href="projects.html">projects</a></li>
-      <li><a href="talks.html">talks</a></li>
-      <li><a href="ideas.html">ideas</a></li>
-      <li><a href="stories.html">stories</a></li>
-      <li><a href="prototypes.html">prototypes</a></li>
+      <li><a href="/pages/about.html">about</a></li>
+      <li><a href="/pages/products.html">products</a></li>
+      <li><a href="/pages/projects.html">projects</a></li>
+      <li><a href="/pages/talks.html">talks</a></li>
+      <li><a href="/pages/ideas.html">ideas</a></li>
+      <li><a href="/pages/stories.html">stories</a></li>
+      <li><a href="/pages/prototypes.html">prototypes</a></li>
     </ul>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
   </nav>"""
 
 FOOTER_HTML = """  <footer>
     <div></div>
     <div class="footer-links">
-      <a href="about.html">about</a>
-      <a href="products.html">products</a>
-      <a href="projects.html">projects</a>
-      <a href="talks.html">talks</a>
-      <a href="ideas.html">ideas</a>
-      <a href="stories.html">stories</a>
-      <a href="prototypes.html">prototypes</a>
+      <a href="/pages/about.html">about</a>
+      <a href="/pages/products.html">products</a>
+      <a href="/pages/projects.html">projects</a>
+      <a href="/pages/talks.html">talks</a>
+      <a href="/pages/ideas.html">ideas</a>
+      <a href="/pages/stories.html">stories</a>
+      <a href="/pages/prototypes.html">prototypes</a>
     </div>
-  </footer>"""
+  </footer>
+  <script>
+    (function () {
+      var nav    = document.getElementById('site-nav');
+      var toggle = nav.querySelector('.nav-toggle');
+      var links  = nav.querySelectorAll('.nav-links a');
+      toggle.addEventListener('click', function () {
+        var open = nav.classList.toggle('nav-open');
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      links.forEach(function (a) {
+        a.addEventListener('click', function () {
+          nav.classList.remove('nav-open');
+          toggle.setAttribute('aria-expanded', 'false');
+        });
+      });
+    })();
+  </script>"""
 
-NAV_LINKS = {
-    "products": "products.html",
-    "projects": "projects.html",
-    "talks": "talks.html",
-    "ideas": "ideas.html",
-    "stories": "stories.html",
-    "prototypes": "prototypes.html",
-}
-
+# Favicons, theme colour and fonts, shared by every page
+HEAD_HTML = """  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon" href="/favicon/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon/favicon-48.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="/favicon/favicon-64.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/favicon/favicon-180.png" />
+  <link rel="apple-touch-icon" sizes="128x128" href="/favicon/favicon-128.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/favicon/favicon-512.png" />
+  <meta name="theme-color" content="#0b0f15" />
+  <link rel="stylesheet" href="/fonts.css" />
+"""
 
 def parse_md(filepath):
     """Parse a markdown file and return (frontmatter_dict, body_lines)."""
@@ -138,10 +237,11 @@ def md_to_html(md_text):
     clean_md = '\n'.join(lines)
     # Convert markdown -> HTML
     html = markdown.markdown(clean_md, extensions=['fenced_code', 'tables', 'nl2br'])
-    return html
+    # Links in the site's cyan instead of the browser's default blue
+    return re.sub(r'<a href="([^"]*)"', r'<a href="\1" style="color:var(--cyan);"', html)
 
 
-def generate_product_page(fm, body, output_path):
+def generate_product_page(fm, body):
     """Generate a product child page."""
     name = fm.get('name', 'Product')
     org = fm.get('org', '')
@@ -171,16 +271,14 @@ def generate_product_page(fm, body, output_path):
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{name} — Products | Brandon Lafving</title>
-  <link rel="stylesheet" href="../fonts.css" />
-  <style>
-{CSS}
-  </style>
+{HEAD_HTML}  <style>
+{CSS}  </style>
 </head>
 <body>
 {NAV_HTML}
   <div class="page-outer">
     <div class="child-page">
-      <a href="../products.html" class="back-link">← products</a>
+      <a href="/pages/products.html" class="back-link">← products</a>
       <p class="page-label">product</p>
       <h1 class="child-heading">{name}</h1>
       <div class="child-meta">{meta}</div>
@@ -196,12 +294,10 @@ def generate_product_page(fm, body, output_path):
 {FOOTER_HTML}
 </body>
 </html>"""
-    with open(output_path, 'w') as f:
-        f.write(page)
-    print(f"  Created: {output_path}")
+    return page
 
 
-def generate_project_page(fm, body, output_path):
+def generate_project_page(fm, body):
     """Generate a project child page."""
     name = fm.get('name', 'Project')
     org = fm.get('org', '')
@@ -231,16 +327,14 @@ def generate_project_page(fm, body, output_path):
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{name} — Projects | Brandon Lafving</title>
-  <link rel="stylesheet" href="../fonts.css" />
-  <style>
-{CSS}
-  </style>
+{HEAD_HTML}  <style>
+{CSS}  </style>
 </head>
 <body>
 {NAV_HTML}
   <div class="page-outer">
     <div class="child-page">
-      <a href="../projects.html" class="back-link">← projects</a>
+      <a href="/pages/projects.html" class="back-link">← projects</a>
       <p class="page-label">project</p>
       <h1 class="child-heading">{name}</h1>
       <div class="child-meta">{meta}</div>
@@ -257,12 +351,10 @@ def generate_project_page(fm, body, output_path):
 {FOOTER_HTML}
 </body>
 </html>"""
-    with open(output_path, 'w') as f:
-        f.write(page)
-    print(f"  Created: {output_path}")
+    return page
 
 
-def generate_talk_page(fm, body, output_path):
+def generate_talk_page(fm, body):
     """Generate a talk child page."""
     title = fm.get('title', '')
     talk_type = fm.get('type', 'talk')
@@ -284,16 +376,14 @@ def generate_talk_page(fm, body, output_path):
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{title} — Talks | Brandon Lafving</title>
-  <link rel="stylesheet" href="../fonts.css" />
-  <style>
-{CSS}
-  </style>
+{HEAD_HTML}  <style>
+{CSS}  </style>
 </head>
 <body>
 {NAV_HTML}
   <div class="page-outer">
     <div class="child-page">
-      <a href="../talks.html" class="back-link">← talks</a>
+      <a href="/pages/talks.html" class="back-link">← talks</a>
       <p class="page-label">talk</p>
       <h1 class="child-heading">{title}</h1>
       {badge_html}
@@ -306,12 +396,10 @@ def generate_talk_page(fm, body, output_path):
 {FOOTER_HTML}
 </body>
 </html>"""
-    with open(output_path, 'w') as f:
-        f.write(page)
-    print(f"  Created: {output_path}")
+    return page
 
 
-def generate_idea_page(fm, body, output_path):
+def generate_idea_page(fm, body):
     """Generate an idea child page."""
     title = fm.get('title', '')
     idea_type = fm.get('type', 'essay')
@@ -337,16 +425,14 @@ def generate_idea_page(fm, body, output_path):
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{title} — Ideas | Brandon Lafving</title>
-  <link rel="stylesheet" href="../fonts.css" />
-  <style>
-{CSS}
-  </style>
+{HEAD_HTML}  <style>
+{CSS}  </style>
 </head>
 <body>
 {NAV_HTML}
   <div class="page-outer">
     <div class="child-page">
-      <a href="../ideas.html" class="back-link">← ideas</a>
+      <a href="/pages/ideas.html" class="back-link">← ideas</a>
       <p class="page-label">idea</p>
       <div class="idea-type {type_class}" style="margin-bottom:12px;">{type_label}</div>
       <h1 class="child-heading">{title}</h1>
@@ -360,12 +446,10 @@ def generate_idea_page(fm, body, output_path):
 {FOOTER_HTML}
 </body>
 </html>"""
-    with open(output_path, 'w') as f:
-        f.write(page)
-    print(f"  Created: {output_path}")
+    return page
 
 
-def generate_story_page(fm, body, output_path):
+def generate_story_page(fm, body):
     """Generate a story child page."""
     title = fm.get('title', '')
     subject = fm.get('subject', 'self')
@@ -394,10 +478,8 @@ def generate_story_page(fm, body, output_path):
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{title} — Stories | Brandon Lafving</title>
-  <link rel="stylesheet" href="../fonts.css" />
-  <style>
-{CSS}
-    .story-tag {{ font-family: var(--mono); font-size: 9px; color: var(--cyan); opacity: 0.6; letter-spacing: 0.06em; }}
+{HEAD_HTML}  <style>
+{CSS}    .story-tag {{ font-family: var(--mono); font-size: 9px; color: var(--cyan); opacity: 0.6; letter-spacing: 0.06em; }}
     .story-tags {{ display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }}
   </style>
 </head>
@@ -405,7 +487,7 @@ def generate_story_page(fm, body, output_path):
 {NAV_HTML}
   <div class="page-outer">
     <div class="child-page">
-      <a href="../stories.html" class="back-link">← stories</a>
+      <a href="/pages/stories.html" class="back-link">← stories</a>
       <p class="page-label">story</p>
       <h1 class="child-heading">{title}</h1>
       <div class="child-meta">{meta}</div>
@@ -418,12 +500,10 @@ def generate_story_page(fm, body, output_path):
 {FOOTER_HTML}
 </body>
 </html>"""
-    with open(output_path, 'w') as f:
-        f.write(page)
-    print(f"  Created: {output_path}")
+    return page
 
 
-def generate_prototype_page(fm, body, output_path):
+def generate_prototype_page(fm, body):
     """Generate a prototype child page."""
     name = fm.get('name', 'Prototype')
     kind = fm.get('kind', 'tool')
@@ -454,16 +534,14 @@ def generate_prototype_page(fm, body, output_path):
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{name} — Prototypes | Brandon Lafving</title>
-  <link rel="stylesheet" href="../fonts.css" />
-  <style>
-{CSS}
-  </style>
+{HEAD_HTML}  <style>
+{CSS}  </style>
 </head>
 <body>
 {NAV_HTML}
   <div class="page-outer">
     <div class="child-page">
-      <a href="../prototypes.html" class="back-link">← prototypes</a>
+      <a href="/pages/prototypes.html" class="back-link">← prototypes</a>
       <p class="page-label">prototype</p>
       <h1 class="child-heading">{name}</h1>
       <div class="child-meta">{meta}</div>
@@ -477,9 +555,7 @@ def generate_prototype_page(fm, body, output_path):
 {FOOTER_HTML}
 </body>
 </html>"""
-    with open(output_path, 'w') as f:
-        f.write(page)
-    print(f"  Created: {output_path}")
+    return page
 
 
 # --- Run generation ---
@@ -517,22 +593,57 @@ collections = {
     },
 }
 
-created = []
-for collection_name, config in collections.items():
-    folder = config["folder"]
-    out_dir = f"{PAGES}/{config['dir']}"
-    src_dir = f"{SITEMAP}/{folder}"
 
-    print(f"\n=== {folder} ===")
-    for filename in sorted(os.listdir(src_dir)):
-        if not filename.endswith('.md') or filename == 'template.md':
+
+def load_add_meta():
+    """scripts/add-meta.py has a hyphen in its name, so import it by path."""
+    spec = importlib.util.spec_from_file_location("add_meta", pathlib.Path(__file__).with_name("add-meta.py"))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def visible_text(page):
+    page = re.sub(r"<(style|script)>.*?</\1>", "", page, flags=re.S)
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", page)).strip()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("pages", nargs="*", help="pages to write, as type/slug (story/at-wharton)")
+    parser.add_argument("--all", action="store_true", help="write every page that already exists")
+    args = parser.parse_args()
+    add_meta = load_add_meta()
+
+    built = {}
+    for config in collections.values():
+        for src in sorted(pathlib.Path(SITEMAP, config["folder"]).glob("*.md")):
+            if src.name == "template.md":
+                continue
+            name = f"{config['dir']}/{src.stem}"
+            fm, body = parse_md(src)
+            if not fm:
+                sys.exit(f"{src}: no frontmatter (the block between --- lines); see template.md")
+            built[name] = add_meta.apply(f"pages/{name}.html", config["generator"](fm, body))
+
+    unknown = [p for p in args.pages if p not in built]
+    if unknown:
+        sys.exit(f"No Markdown source for: {', '.join(unknown)}")
+
+    for name, page in built.items():
+        out = pathlib.Path(PAGES, f"{name}.html")
+        old = out.read_text(encoding="utf-8") if out.exists() else None
+        if page == old:
             continue
-        src_path = os.path.join(src_dir, filename)
-        slug = filename.replace('.md', '')
-        out_path = os.path.join(out_dir, f"{slug}.html")
+        kind = "new page" if old is None else "text differs" if visible_text(page) != visible_text(old) else "markup only"
+        if name in args.pages or (args.all and old is not None):
+            out.write_text(page, encoding="utf-8")
+            print(f"wrote    {name}  ({kind})")
+            if old is None:
+                print("         also link it from its parent page and add it to sitemap.xml")
+        else:
+            print(f"differs  {name}  ({kind})")
 
-        fm, body = parse_md(src_path)
-        config["generator"](fm, body, out_path)
-        created.append(out_path)
 
-print(f"\n--- Total: {len(created)} child pages created ---")
+if __name__ == "__main__":
+    main()
