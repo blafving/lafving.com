@@ -6,8 +6,6 @@ venue: Wharton Generative AI Lab — The Studio (Masters program lecture)
 description: Lecture on why infrastructure decisions early in GenAI product development protect against obsolescence and technical debt. Real examples from Lecture Recall.
 featured: false
 connected_to:
-  - type: project
-    slug: ethan-mollick-genai-lab
   - type: product
     slug: lecture-recall
 ---

@@ -15,7 +15,7 @@ links:                      # optional outbound
   - { label: "Paper", href: "https://..." }
 connected_to:               # optional — link to related projects/ideas/talks
   - type: project
-    slug: ethan-mollick-genai-lab
+    slug: adieu-active-directory
   - type: talk
     slug: slow-down-chatbot-build
 ---

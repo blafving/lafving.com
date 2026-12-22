@@ -29,11 +29,10 @@ Cards link to:
 - `pages/product/facelect.html` — "Facelect · Wharton 2022–Present" — "Private elections app, 2× usage growth."
 - `pages/product/attendance-class-recording.html` — "Attendance & Class Recording · Wharton" — "School-wide attendance system shipped by vendor."
 
-### 3. Projects → 3 mini items
+### 3. Projects → 2 mini items
 Section label: "projects"
 Heading: "Strategic work"
 Items link to:
-- `pages/project/ethan-mollick-genai-lab.html` — "Ethan Mollick GenAI Lab · Wharton 2025"
 - `pages/project/adieu-active-directory.html` — "ADIEU AD Migration · UPenn"
 - `pages/project/stratacache-digital-marketing.html` — "STRATACACHE Digital Marketing · 2019"
 

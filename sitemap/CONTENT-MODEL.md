@@ -24,7 +24,7 @@ Strategic initiatives, partnerships, complex org problems navigated. Less "owned
 **Required fields:** `name`, `org`, `date_start`, `description`
 **Optional:** `date_end`, `tags[]`, `role`, `outcome`
 
-**Examples:** Ethan Mollick GenAI Lab, ADIEU AD migration, STRATACACHE digital marketing.
+**Examples:** ADIEU AD migration, STRATACACHE digital marketing.
 
 ---
 
@@ -115,7 +115,7 @@ All types (product, project, idea, prototype, story, talk) support optional `con
 ```yaml
 connected_to:
   - type: project
-    slug: ethan-mollick-genai-lab
+    slug: adieu-active-directory
   - type: talk
     slug: infrastructure-is-critical-to-strategy
 ```
