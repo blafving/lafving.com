@@ -44,11 +44,18 @@
     .page-subtitle { font-size: 14px; color: var(--muted); font-family: var(--mono); letter-spacing: 0.04em; margin-bottom: 48px; max-width: 560px; line-height: 1.7; }
     .prototypes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
     .idea-card { background: var(--bg-2); border: 0.5px solid var(--border); border-radius: 6px; padding: 26px; transition: border-color 0.2s, background 0.2s; text-decoration: none; }
+    .idea-card { position: relative; }
+    .idea-card:focus-within { border-color: var(--border-hi); }
     .idea-card:hover { border-color: var(--border-hi); background: var(--bg-3); }
     .idea-type { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 12px; }
     .type-prototype { color: var(--cyan); }
     .idea-title { font-family: var(--display); font-size: 16px; font-weight: 500; color: var(--text); margin-bottom: 10px; letter-spacing: -0.01em; line-height: 1.35; }
     .idea-desc { font-size: 13px; color: var(--muted); line-height: 1.65; }
+    .idea-title a { color: inherit; text-decoration: none; }
+    .idea-title a::after { content: ''; position: absolute; inset: 0; border-radius: 6px; }
+    .card-links { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 14px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.04em; color: var(--cyan); }
+    .card-links a { position: relative; z-index: 1; color: var(--muted); text-decoration: none; }
+    .card-links a:hover { color: var(--text); }
     .idea-status { font-family: var(--mono); font-size: 10px; color: var(--muted); margin-top: 14px; letter-spacing: 0.06em; }
     footer { background: var(--bg); border-top: 0.5px solid var(--border); padding: 24px 48px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
     .footer-links { display: flex; gap: 28px; }
@@ -138,12 +145,27 @@
       <h1 class="page-heading">Prototypes</h1>
       <p class="page-subtitle">Homegrown experiments — code, tools, or systems built for myself. Distinct from products (institutional) and ideas (writing).</p>
       <div class="prototypes-grid">
-        <a href="prototype/research.html" class="idea-card">
+        <div class="idea-card">
           <div class="idea-type type-prototype">Prototype</div>
-          <div class="idea-title">Research Vault</div>
-          <div class="idea-desc">A unified research database. Markdown article representations + AI-driven processing — currently local, moving toward a GCP-hosted web app with iPad UI.</div>
-          <div class="idea-status">building</div>
-        </a>
+          <div class="idea-title"><a href="https://lafving-graph.web.app">Research Vault</a></div>
+          <div class="idea-desc">A unified research database: articles kept as markdown notes, processed with AI agents, and published as a graph you can explore in the browser.</div>
+          <div class="card-links"><span aria-hidden="true">open the graph →</span><a href="prototype/research.html">about</a></div>
+          <div class="idea-status">running</div>
+        </div>
+        <div class="idea-card">
+          <div class="idea-type type-prototype">Prototype</div>
+          <div class="idea-title"><a href="https://css.lafving.com/">Web Showcase</a></div>
+          <div class="idea-desc">What CSS, HTML, and browser JavaScript can do natively: 100 features with 250 live demos, from layout and color to motion and components.</div>
+          <div class="card-links"><span aria-hidden="true">css.lafving.com →</span></div>
+          <div class="idea-status">running</div>
+        </div>
+        <div class="idea-card">
+          <div class="idea-type type-prototype">Prototype</div>
+          <div class="idea-title"><a href="https://threejs.lafving.com/">Three.js Museum</a></div>
+          <div class="idea-desc">The native features of three.js, one at a time: 50 features with 105 live demos, each with code to edit and exercises to try.</div>
+          <div class="card-links"><span aria-hidden="true">threejs.lafving.com →</span></div>
+          <div class="idea-status">running</div>
+        </div>
       </div>
     </div>
   </div>
