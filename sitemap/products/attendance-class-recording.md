@@ -1,8 +1,8 @@
 ---
 name: Attendance & Class Recording
 org: Wharton School
-date_start: 2022
-date_end: 2023
+date_start: 2023
+date_end: 2024
 accent: pink
 status: maintained
 skills:
