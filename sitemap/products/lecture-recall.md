@@ -1,7 +1,7 @@
 ---
 name: Lecture Recall
 org: Wharton School
-date_start: 2023
+date_start: 2024
 date_end: Present
 accent: cyan
 status: active

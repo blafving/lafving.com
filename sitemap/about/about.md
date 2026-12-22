@@ -75,7 +75,7 @@ Led the attendance project from inception to School-wide deployment. Designed a 
 50% of my role focuses on AI. Lecture Recall, Wharton's course chatbot, from prototype to scale. Facelect, a private elections app. And ADIEU, which is how we are saying goodbye to Wharton Active Directory.
 
 - over 200: regular users of Lecture Recall
-- 2×: Facelect usage, 2024 to 2025, through two releases
+- 2×: Facelect adoption, 2024 to 2026, through two releases
 
 ### Off the clock
 

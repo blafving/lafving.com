@@ -10,9 +10,9 @@ skills:
   - "Release management"
   - "User interviews and active listening"
 outcomes:
-  - "2× usage growth 2024→2025"
+  - "2× adoption growth 2024→2026"
   - "2 successful releases"
-  - "Significant budget savings"
+  - "$3k total development budget"
 ---
 
 # Facelect
