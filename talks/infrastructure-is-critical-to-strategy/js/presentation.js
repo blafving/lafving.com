@@ -28,12 +28,6 @@ class Presentation {
     // Keyboard navigation
     document.addEventListener('keydown', (e) => this.handleKeyboard(e));
 
-    // Arrow key navigation
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight') this.next();
-      if (e.key === 'ArrowLeft') this.prev();
-    });
-
     // Click on slide number to prompt for jump
     this.currentSlideDisplay.addEventListener('click', () => {
       const slideNum = prompt(`Go to slide (1-${this.totalSlides}):`, this.currentIndex + 1);
