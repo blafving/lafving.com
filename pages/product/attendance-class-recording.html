@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Attendance & Class Recording — Products | Brandon Lafving</title>
   <!-- link preview: scripts/add-meta.py -->
-  <meta name="description" content="Led school-wide vendor onboarding to replace an in-house attendance product — from inception through successful deployment across Wharton." />
+  <meta name="description" content="I led a multi-functional team whose goal it was to identify and onboard a new attendance solution for Wharton." />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Brandon Lafving" />
   <meta property="og:url" content="https://lafving.com/pages/product/attendance-class-recording.html" />
   <meta property="og:title" content="Attendance &amp; Class Recording" />
-  <meta property="og:description" content="Led school-wide vendor onboarding to replace an in-house attendance product — from inception through successful deployment across Wharton." />
+  <meta property="og:description" content="I led a multi-functional team whose goal it was to identify and onboard a new attendance solution for Wharton." />
   <meta property="og:image" content="https://lafving.com/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -140,6 +140,23 @@
       }
     }
 
+    .results { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 12px; }
+    .result { background: var(--bg-2); border: 0.5px solid var(--border); border-radius: 6px; padding: 20px; font-size: 14px; line-height: 1.55; color: var(--prose); }
+    .result strong { display: block; font-family: var(--display); font-size: 24px; font-weight: 500; line-height: 1.25; letter-spacing: -0.01em; color: var(--cyan); }
+    .flow-label { font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: 0.06em; margin: 24px 0 12px; }
+    .flow { display: flex; align-items: stretch; list-style: none; }
+    .child-body .flow { margin: 0; }
+    .child-body .flow li { position: relative; flex: 1 1 0; min-width: 0; margin: 0 28px 0 0; padding: 16px 14px; background: var(--bg-2); border: 0.5px solid var(--border-hi); border-radius: 6px; font-size: 13px; line-height: 1.5; color: var(--muted); }
+    .child-body .flow li:last-child { margin-right: 0; }
+    .flow strong { display: block; font-family: var(--display); font-size: 15px; font-weight: 500; line-height: 1.3; color: var(--text); margin-bottom: 4px; }
+    .flow li:not(:last-child)::after { content: '→'; position: absolute; top: 50%; right: -28px; width: 28px; text-align: center; transform: translateY(-50%); color: var(--cyan); font-family: var(--mono); font-size: 15px; }
+    @media (max-width: 680px) {
+      .results { grid-template-columns: 1fr; }
+      .flow { flex-direction: column; }
+      .child-body .flow li { margin: 0 0 30px; }
+      .child-body .flow li:last-child { margin-bottom: 0; }
+      .flow li:not(:last-child)::after { content: '↓'; top: auto; bottom: -30px; right: 0; left: 0; width: auto; height: 30px; line-height: 30px; transform: none; }
+    }
   </style>
 </head>
 <body>
@@ -162,12 +179,26 @@
       <h1 class="child-heading">Attendance & Class Recording</h1>
       <div class="child-meta">Wharton School &nbsp;·&nbsp; 2023 – 2024</div>
       <div class="child-body">
-<p>Led school-wide vendor onboarding to replace an in-house attendance product — from inception through successful deployment across Wharton. Identified a feature gap and designed a custom absence-request workflow that the vendor (aPlus+ Attendance) now ships in their production application. Simultaneously salvaged a parallel in-house build into a well-reviewed Class Recording Permissions product.</p>
+<p>I led a multi-functional team whose goal it was to identify and onboard a new attendance solution for Wharton. The primary challenge was in integrating the new vendor with a motley of solutions that were developed in-house and communicating with key stakeholders, including Sr. Vice Dean of Education, Brian Bushee, as well as academic department chairs, and Wharton Computing Leadership. My role was somewhere in between project and product manager in terms of the skills required.</p>
+<h2>Identifying the right vendor was easy, but integration was the challenge</h2>
+<p>In this case, we were able to narrow down our options quite quickly, and between two candidates it was a unanimous approval of one vendor. Even still, we were aware of two important feature gaps between the current application and theirs: Seating Chart and Video &amp; Absence Requests. </p>
+<p>We had mitigation plans for each, but while Seating Chart only required user communication, Video &amp; Absence Requests would require internal development. </p>
+<p>Wharton records the vast majority of classes, and some professors publish their recordings, so that students can review lectures on demand. The expectation around video availability was different if the student had not attended lecture. Some faculty generally did not make their videos public, UNLESS a student had submitted an absence request, and they would provide individual access. Others tried to use video requests as a separate feature entirely - sometimes releasing all videos in the week before exams.  </p>
+<h2>Designing the solution on the vendor's infrastructure</h2>
+<p>It was more intuitive that video requests would need to persist in-house as a separate service, as it really helped extend Panopto, our video vendor. Absence requests, on the other hand, was a direct attendance issue and should be part of one attendance solution. </p>
+<p>We requested our chosen vendor to develop this feature for us, but they refused! Even discussing with stakeholders, the general consensus was that the mitigation plan was not ideal, but reasonable. I thought this would lead to an overcomplicated product and continue to burden our internal team. So I tried again. </p>
+<p>This time, I designed an absence requests feature based on the vendor's architecture. It utilized existing processes and features but did what we needed it to do. I presented the plan and worked with our multi-functional team to assess viability, and through initial skepticism received approval to discuss with the vendor. </p>
+<p>This time, they accepted and built the feature in two months and still keeping us well within budget. </p>
+<h2>Deployment</h2>
+<p>We deployed the new attendance solution alongside a standalone video requests LTI tool in Fall, 2024. It was perceived amongst faculty and Wharton Computing as a complete success. Internally, our teams had switched from a manual process to initialize attendance for each course, to a self-service application that faculty turn on and manage easily themselves. </p>
+<p>The internally developed video requests app was also received and used seamlessly. </p>
+<p>Service owners for both attendance and video requests are happy, and only minor modifications have been needed since launch.</p>
+<p>Moreover, the absence requests feature we designed was pulled into the vendor's production app, and they typically include the feature demo in their initial sales calls. It was truly a win for everyone.</p>
       </div>
       <div class="chip-row" style="margin-top:32px;">
         <div class="chip-row"><span class="skill-chip">Vendor management</span> <span class="skill-chip">Product design</span> <span class="skill-chip">Stakeholder alignment</span></div>
       </div>
-<div class="chip-row"><span class="outcome-chip">School-wide deployment across Wharton</span><span class="outcome-chip">Custom absence-request feature adopted by vendor in production</span><span class="outcome-chip">Two products launched from one initiative</span></div>
+<div class="chip-row"><span class="outcome-chip">Successful deployment across Wharton MBA and undergraduate classes</span><span class="outcome-chip">Designed a custom absence-request feature that was adopted by vendor's production app</span><span class="outcome-chip">Two products launched from one initiative</span></div>
     </div>
   </div>
   <footer>
@@ -194,6 +225,5 @@
       });
     })();
   </script>
-
 </body>
 </html>

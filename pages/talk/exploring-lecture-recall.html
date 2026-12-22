@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Exploring Wharton's Lecture Recall Tool — Talks | Brandon Lafving</title>
+  <title>Exploring Wharton's Lecture Recall Tool: A Conversation with Pete Fader — Talks | Brandon Lafving</title>
   <!-- link preview: scripts/add-meta.py -->
-  <meta name="description" content="Exploring the Lecture Recall tool — a custom AI course chatbot built on a vector database of class transcripts." />
+  <meta name="description" content="This was a presentation and discussion of Lecture Recall. Given to Wharton Faculty in collaboration with Pete Fader, Marketing Professor extraordinaire." />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Brandon Lafving" />
   <meta property="og:url" content="https://lafving.com/pages/talk/exploring-lecture-recall.html" />
-  <meta property="og:title" content="Exploring Wharton&#x27;s Lecture Recall Tool" />
-  <meta property="og:description" content="Exploring the Lecture Recall tool — a custom AI course chatbot built on a vector database of class transcripts." />
+  <meta property="og:title" content="Exploring Wharton&#x27;s Lecture Recall Tool: A Conversation with Pete Fader" />
+  <meta property="og:description" content="This was a presentation and discussion of Lecture Recall. Given to Wharton Faculty in collaboration with Pete Fader, Marketing Professor extraordinaire." />
   <meta property="og:image" content="https://lafving.com/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -29,6 +29,7 @@
   <meta name="theme-color" content="#0b0f15" />
   <link rel="stylesheet" href="/fonts.css" />
   <style>
+
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
       --bg: #0b0f15; --bg-2: #111620; --bg-3: #181e2a; --bg-4: #1e2535;
@@ -57,6 +58,19 @@
     .child-meta { font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: 0.06em; margin-bottom: 32px; }
     .child-body p { font-size: 16px; color: var(--prose); line-height: 1.85; margin-bottom: 22px; }
     .child-body p:first-child { font-size: 19px; font-weight: 300; color: var(--lead); line-height: 1.75; }
+    .child-body .pull { font-family: var(--display); font-size: 22px; font-weight: 300; color: var(--cyan); line-height: 1.5; border-left: 2px solid var(--cyan); padding-left: 20px; margin: 32px 0; opacity: 0.85; }
+    .child-body ul { margin: 0 0 22px 20px; color: var(--prose); line-height: 1.7; }
+    .child-body ol { margin: 0 0 22px 20px; color: var(--prose); line-height: 1.7; }
+    .child-body h2 { font-family: var(--display); font-size: 24px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.3; color: var(--text); margin: 44px 0 14px; }
+    .child-body h3 { font-family: var(--display); font-size: 18px; font-weight: 500; line-height: 1.35; color: var(--lead); margin: 28px 0 10px; }
+    .child-body li { margin-bottom: 6px; }
+    .child-body blockquote { border-left: 2px solid var(--cyan); padding-left: 20px; margin: 22px 0; color: var(--lead); }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .skill-chip { font-family: var(--mono); font-size: 10px; color: var(--muted); border: 0.5px solid var(--border-hi); border-radius: 3px; padding: 4px 10px; letter-spacing: 0.04em; }
+    .outcome-chip { font-family: var(--mono); font-size: 10px; color: var(--amber); background: var(--amber-dim); border: 0.5px solid rgba(232,160,72,0.2); border-radius: 3px; padding: 4px 10px; letter-spacing: 0.04em; }
+    .stack-chip { font-family: var(--mono); font-size: 10px; color: var(--green); border: 0.5px solid rgba(77,208,168,0.2); border-radius: 3px; padding: 4px 10px; letter-spacing: 0.04em; }
+    .learnings-box { margin: 32px 0; padding: 20px 24px; border: 0.5px solid var(--border); border-radius: 6px; background: var(--bg-2); font-family: var(--mono); font-size: 13px; color: var(--prose); line-height: 1.7; }
+    .learnings-box-label { font-size: 10px; color: var(--subdued); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 12px; }
     .back-link { display: inline-block; font-family: var(--mono); font-size: 11px; color: var(--muted); text-decoration: none; letter-spacing: 0.06em; margin-bottom: 32px; }
     .back-link:hover { color: var(--cyan); }
     footer { background: var(--bg); border-top: 0.5px solid var(--border); padding: 24px 48px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
@@ -66,6 +80,7 @@
     .footer-copy { font-family: var(--mono); font-size: 11px; color: var(--subdued); letter-spacing: 0.06em; }
     @media (max-width: 900px) { nav { padding: 0 24px; } .nav-links { gap: 24px; } }
     @media (max-width: 680px) { .child-page { padding: 56px 20px; } footer { padding: 20px; } }
+
 
     /* ── Mobile nav / hamburger ─────────────────────────────── */
     .nav-toggle {
@@ -145,9 +160,11 @@
       <a href="/pages/talks.html" class="back-link">← talks</a>
       <p class="page-label">talk</p>
       <h1 class="child-heading">Exploring Wharton's Lecture Recall Tool: A Conversation with Pete Fader</h1>
+      
       <div class="child-meta">Oct 2025 &nbsp;·&nbsp; talk &nbsp;·&nbsp; Instructional Design Seminar</div>
       <div class="child-body">
-        <p>Exploring the Lecture Recall tool — a custom AI course chatbot built on a vector database of class transcripts.</p>
+<p>This was a presentation and discussion of Lecture Recall. Given to Wharton Faculty in collaboration with Pete Fader, Marketing Professor extraordinaire. Pete has used Lecture Recall since Spring, 2025. He discussed the impact, student experience and feedback, and the process from a faculty standpoint. </p>
+<p>I demoed lecture recall, discussed architecture, benefits and limitations of use, as well as the roadmap.</p>
       </div>
     </div>
   </div>
@@ -175,6 +192,5 @@
       });
     })();
   </script>
-
 </body>
 </html>

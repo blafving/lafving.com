@@ -25,11 +25,11 @@ In this case, we were able to narrow down our options quite quickly, and between
 
 We had mitigation plans for each, but while Seating Chart only required user communication, Video & Absence Requests would require internal development. 
 
-Wharton records the vast majority of classes, and some professors publish their recordings, so that students can review lectures on demand. The expectation around video availability was different if the student had not attended lecture. Some faculty generally did not make their videos public, UNLESS a student had submitted an absence request, and they would provide individual access. Others tried to use video requests as a separate feature entirely - sometimes releasing all videos in the week before exams, and others.  
+Wharton records the vast majority of classes, and some professors publish their recordings, so that students can review lectures on demand. The expectation around video availability was different if the student had not attended lecture. Some faculty generally did not make their videos public, UNLESS a student had submitted an absence request, and they would provide individual access. Others tried to use video requests as a separate feature entirely - sometimes releasing all videos in the week before exams.  
 
 ## Designing the solution on the vendor's infrastructure
 
-It was more intuitive that video requests would need to persist in-house as a separate service, as it really helped extend a Panopto, our video vendor. Absence requests, on the other hand, was a direct attendance issue and should be part of one attendance solution. 
+It was more intuitive that video requests would need to persist in-house as a separate service, as it really helped extend Panopto, our video vendor. Absence requests, on the other hand, was a direct attendance issue and should be part of one attendance solution. 
 
 We requested our chosen vendor to develop this feature for us, but they refused! Even discussing with stakeholders, the general consensus was that the mitigation plan was not ideal, but reasonable. I thought this would lead to an overcomplicated product and continue to burden our internal team. So I tried again. 
 
