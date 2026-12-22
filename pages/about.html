@@ -218,6 +218,51 @@
       margin-top: 1px;
     }
 
+    /* ─── HISTORY ─────────────────────────────────────── */
+    .history { margin-top: 88px; padding-top: 72px; border-top: 0.5px solid var(--border); }
+    .history-heading { font-family: var(--display); font-size: clamp(26px, 3.2vw, 38px); font-weight: 500; letter-spacing: -0.02em; line-height: 1.2; max-width: 720px; margin-bottom: 16px; }
+    .history-intro { font-size: 17px; color: var(--prose); line-height: 1.75; max-width: 600px; margin-bottom: 48px; }
+    .tl { margin-bottom: 72px; }
+    .tl ul { list-style: none; }
+    .tl-row { display: grid; grid-template-columns: 300px 1fr; gap: 32px; align-items: center; padding: 5px 0; }
+    .tl-track { position: relative; display: block; height: 12px; background: rgba(148,180,220,0.05); border-radius: 2px; }
+    .tl-bar { position: absolute; top: 0; bottom: 0; border-radius: 2px; background: var(--era); }
+    .tl-fade { background: linear-gradient(to right, var(--era) 45%, transparent); }
+    .tl-words, .era-words { --era: var(--cyan); }
+    .tl-web, .era-web { --era: var(--amber); }
+    .tl-wharton, .era-wharton { --era: var(--green); }
+    .tl-group { font-family: var(--mono); font-size: 11px; color: var(--era); letter-spacing: 0.1em; padding: 18px 0 4px; }
+    .tl-name { font-size: 13px; line-height: 1.4; color: var(--lead); }
+    .tl-dates { display: block; font-family: var(--mono); font-size: 10.5px; color: var(--muted); }
+    .tl-epee { padding: 0; }
+    .tl-epee .tl-track { height: 72px; background: none; }
+    .tl-here { position: absolute; right: 0; top: 4px; font-family: var(--mono); font-size: 12px; color: var(--cyan); white-space: nowrap; }
+    .hilt { position: absolute; width: 64px; height: 44px; left: -60px; top: 28px; }
+    .blade { position: absolute; left: 0; top: 45px; width: 100%; height: 10px; }
+    .tip { position: absolute; right: -3px; top: 47px; width: 6px; height: 6px; border-radius: 50%; background: var(--cyan); }
+    .tl-axis .tl-track { height: 18px; background: none; }
+    .tl-axis .tl-track span { position: absolute; font-family: var(--mono); font-size: 10.5px; color: var(--muted); }
+    .era { font-family: var(--display); font-size: 24px; font-weight: 500; letter-spacing: -0.01em; color: var(--era); margin: 56px 0 4px; }
+    .role { display: grid; grid-template-columns: 300px 1fr; gap: 32px; padding: 26px 0; border-bottom: 0.5px solid var(--border); }
+    .role-title { font-family: var(--display); font-size: 17px; font-weight: 500; line-height: 1.35; color: var(--text); }
+    .role-org { font-size: 14px; color: var(--prose); }
+    .role-dates { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 4px; }
+    .role-right p { font-size: 15px; color: var(--prose); line-height: 1.75; max-width: 640px; }
+    .figures { display: flex; flex-wrap: wrap; gap: 16px 40px; margin-top: 18px; }
+    .figure { font-size: 13px; color: var(--muted); line-height: 1.5; max-width: 280px; }
+    .figure strong { display: block; font-family: var(--display); font-size: 22px; font-weight: 500; line-height: 1.3; color: var(--text); }
+    @media (max-width: 768px) {
+      .history { margin-top: 56px; padding-top: 56px; }
+      .tl { padding-left: 40px; margin-bottom: 48px; }
+      .tl-row, .role { grid-template-columns: 1fr; gap: 6px; }
+      .tl-row { padding: 7px 0; }
+      .tl-epee > span, .tl-axis > span { display: none; }
+      .tl-epee, .tl-axis { padding: 0; }
+      .tl-name, .tl-group { margin-left: -40px; }
+      .hilt { width: 42px; height: 29px; left: -39px; top: 35px; }
+      .role { gap: 10px; padding: 22px 0; }
+    }
+
     /* ─── FOOTER ──────────────────────────────────────── */
     footer {
       background: var(--bg);
@@ -246,6 +291,7 @@
     }
 
     .footer-links a:hover { color: var(--muted); }
+    .footer-copy { font-family: var(--mono); font-size: 11px; color: var(--subdued); letter-spacing: 0.06em; }
 
     /* ─── RESPONSIVE ──────────────────────────────────── */
     @media (max-width: 900px) {
@@ -324,13 +370,10 @@
   <nav id="site-nav">
     <a class="nav-logo" href="/">LAFVING.COM</a>
     <ul class="nav-links">
-      <li><a href="/pages/about.html">about</a></li>
-      <li><a href="/pages/products.html">products</a></li>
-      <li><a href="/pages/projects.html">projects</a></li>
+      <li><a href="/pages/work.html">work</a></li>
       <li><a href="/pages/talks.html">talks</a></li>
-      <li><a href="/pages/ideas.html">ideas</a></li>
-      <li><a href="/pages/stories.html">stories</a></li>
-      <li><a href="/pages/prototypes.html">prototypes</a></li>
+      <li><a href="/pages/writing.html">writing</a></li>
+      <li><a href="/pages/about.html">about</a></li>
     </ul>
     <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
       <span></span><span></span><span></span>
@@ -344,14 +387,14 @@
       <div class="about-body">
         <div class="about-prose">
           <p>
-            I grew up with — still have two drives:
+            I grew up with, and still have, two drives:
           </p>
           <p>
             1. To compete, and<br />
             2. To explore
           </p>
           <p>
-            In high school, that meant I was a nationally ranked fencer... who read a lot of books about magic. I was also painfully aware, as a middling chess player, of the moment when AI beat Гарри Каспаров (Garry Kasparov) at chess.
+            In high school, that meant I was a nationally ranked fencer... who read a lot of books about magic. I was also painfully aware, as a middling chess player, of the moment when AI beat Гарри Каспаров (Garry Kasparov) at chess. It was May 1997. I was a freshman.
           </p>
           <p>
             AI has bested humans time and again over the years at an increasingly impressive array of past-times and full-times. I'd be lying if I said I didn't feel a bit burned by that.
@@ -363,10 +406,13 @@
             As a fencer, you become aware of the almost-machine-like-tendencies of your opponent: those automatic processes, a parry at one distance, a counterattack at another. You also become aware of your ability to manipulate your own actions, suggesting that you will do one thing when in fact, at the moment of truth — the moment of STABBING — you will do another.
           </p>
           <p>
+            I later taught this to other people, as a volunteer assistant coach for the UPenn Fencing Team.
+          </p>
+          <p>
             So it is with a similar machinistic fascination that I explore AI. It is so interesting to me that it can take a use case and write a working (or nearly working) app for you. And yet, it will get stuck on super obvious problems, and you can watch it talk itself in circles.
           </p>
           <div class="pull">
-            What can be done with it? In 2026, the year of agents... A lot.
+            What can be done with it? So far: one chatbot with over 200 regular users, three prototypes you can open, and a paper.
           </div>
         </div>
         <div class="about-sidebar">
@@ -384,7 +430,7 @@
             <div class="sidebar-block-label">Work</div>
             <ul>
               <li><a href="products.html" style="color:inherit;text-decoration:none;">Products (3)</a></li>
-              <li><a href="projects.html" style="color:inherit;text-decoration:none;">Projects (3)</a></li>
+              <li><a href="projects.html" style="color:inherit;text-decoration:none;">Projects (2)</a></li>
               <li><a href="prototypes.html" style="color:inherit;text-decoration:none;">Prototypes</a></li>
               <li>Second author: Lecture Recall · 2025</li>
             </ul>
@@ -395,26 +441,167 @@
               <li>Princeton — BA Comparative Literature, 2006</li>
               <li>Business Fundamentals · Coursera / Wharton</li>
               <li>Python Programming Essentials · Coursera / Rice</li>
+              <li>Leading Digital Transformation · Wharton</li>
+              <li>Generative AI &amp; Business Transformation · Wharton</li>
             </ul>
           </div>
         </div>
       </div>
+
+      <section class="history">
+        <h2 class="history-heading">A decade of writing, and the curiosity that pulled me out of it</h2>
+        <p class="history-intro">I got curious about the machinery behind the words. Curious enough to pull myself into it.</p>
+        <div class="tl">
+          <div class="tl-row tl-epee" aria-hidden="true">
+            <span></span>
+            <div class="tl-track">
+              <span class="tl-here">You are here, 2026</span>
+              <svg class="hilt" viewBox="0 0 64 44"><path d="M2 25 L10 19 L50 20 L50 24 L11 25 Z" fill="#7a8799"/><path d="M50 3 C60 7 64 15 64 22 C64 29 60 37 50 41 C54 30 54 14 50 3 Z" fill="#b8c4d0"/></svg>
+              <svg class="blade" viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M0 2.5 L100 4.4 L100 5.6 L0 7.5 Z" fill="#b8c4d0"/></svg>
+              <span class="tip"></span>
+            </div>
+          </div>
+          <div class="tl-row tl-axis" aria-hidden="true"><span></span><div class="tl-track"><span style="left:0.0%">2009</span><span style="left:16.67%">2012</span><span style="left:33.33%">2015</span><span style="left:50.0%">2018</span><span style="left:66.67%">2021</span><span style="left:83.33%">2024</span></div></div>
+          <ul>
+          <li class="tl-group tl-words">Words</li>
+          <li class="tl-row tl-words"><span class="tl-name">UT Austin, writing tutor <span class="tl-dates">May 2009 – May 2011</span></span><span class="tl-track"><span class="tl-bar" style="left:1.85%;width:11.58%"></span></span></li>
+          <li class="tl-row tl-words"><span class="tl-name">Anaxos, research <span class="tl-dates">July 2010 – January 2013</span></span><span class="tl-track"><span class="tl-bar" style="left:8.33%;width:14.36%"></span></span></li>
+          <li class="tl-row tl-words"><span class="tl-name">Reporting and ghostwriting <span class="tl-dates">July 2010 – January 2016</span></span><span class="tl-track"><span class="tl-bar" style="left:8.33%;width:31.02%"></span></span></li>
+          <li class="tl-row tl-words"><span class="tl-name">Lafving, copy and content <span class="tl-dates">from July 2010</span></span><span class="tl-track"><span class="tl-bar tl-fade" style="left:8.33%;width:41.67%"></span></span></li>
+          <li class="tl-row tl-words"><span class="tl-name">estound, senior copywriter <span class="tl-dates">2012 – 2021</span></span><span class="tl-track"><span class="tl-bar" style="left:16.67%;width:52.77%"></span></span></li>
+          <li class="tl-row tl-words"><span class="tl-name">e-Con and Experlogix, freelance copywriter <span class="tl-dates">2019 – January 2021</span></span><span class="tl-track"><span class="tl-bar" style="left:55.56%;width:11.57%"></span></span></li>
+          <li class="tl-group tl-web">Web</li>
+          <li class="tl-row tl-web"><span class="tl-name">Lafving, web marketer <span class="tl-dates">from January 2015</span></span><span class="tl-track"><span class="tl-bar tl-fade" style="left:33.33%;width:16.67%"></span></span></li>
+          <li class="tl-row tl-web"><span class="tl-name">STRATACACHE, digital marketing PM <span class="tl-dates">June 2021 – September 2022</span></span><span class="tl-track"><span class="tl-bar" style="left:68.98%;width:7.41%"></span></span></li>
+          <li class="tl-group tl-wharton">Wharton</li>
+          <li class="tl-row tl-wharton"><span class="tl-name">IT project leader <span class="tl-dates">September 2022 – October 2024</span></span><span class="tl-track"><span class="tl-bar" style="left:75.93%;width:12.03%"></span></span></li>
+          <li class="tl-row tl-wharton"><span class="tl-name">Senior IT project leader <span class="tl-dates">October 2024 – today</span></span><span class="tl-track"><span class="tl-bar" style="left:87.5%;width:12.5%"></span></span></li>
+          </ul>
+        </div>
+        <h3 class="era era-words">Words</h3>
+        <div class="role">
+          <div class="role-left">
+            <div class="role-title">Writing tutor and intercollegiate sports mentor</div>
+            <div class="role-org">UT Austin</div>
+            <div class="role-dates">May 2009 – May 2011</div>
+          </div>
+          <div class="role-right">
+            <p>Helped the UT Football team develop academic skills outside class hours.</p>
+          </div>
+        </div>
+        <div class="role">
+          <div class="role-left">
+            <div class="role-title">Researcher</div>
+            <div class="role-org">Anaxos, Inc.</div>
+            <div class="role-dates">July 2010 – January 2013</div>
+          </div>
+          <div class="role-right">
+            <p>Researched and wrote extensively on global business, SIC/NAICS industries, and, my personal favorite: the Encyclopedia of Electronic Commerce.</p>
+          </div>
+        </div>
+        <div class="role">
+          <div class="role-left">
+            <div class="role-title">Reporter and ghostwriter</div>
+            <div class="role-dates">July 2010 – January 2016</div>
+          </div>
+          <div class="role-right">
+            <p>Reported for the Philadelphia Inquirer and Phawker.com. Ghostwrote books and articles for individuals, including a business guide for hair stylists.</p>
+          </div>
+        </div>
+        <div class="role">
+          <div class="role-left">
+            <div class="role-title">Copy and content</div>
+            <div class="role-org">Lafving</div>
+            <div class="role-dates">from July 2010</div>
+          </div>
+          <div class="role-right">
+            <p>My own shop. Copy, content and web marketing.</p>
+          </div>
+        </div>
+        <div class="role">
+          <div class="role-left">
+            <div class="role-title">Senior copywriter</div>
+            <div class="role-org">estound</div>
+            <div class="role-dates">2012 – 2021</div>
+          </div>
+          <div class="role-right">
+            <p>Web copy, emails, white papers, blog and social content for all their IT, technology and telecom clients.</p>
+            <div class="figures"><div class="figure"><strong>under 100 to 3,679</strong>Facebook followers for Machining Cloud, in two years</div><div class="figure"><strong>2021</strong>US Search Award, Best Local PPC Campaign. I wrote the application.</div></div>
+          </div>
+        </div>
+        <div class="role">
+          <div class="role-left">
+            <div class="role-title">Freelance copywriter</div>
+            <div class="role-org">e-Con Solutions, then Experlogix</div>
+            <div class="role-dates">2019 – January 2021</div>
+          </div>
+          <div class="role-right">
+            <p>Reimagined the e-Con Solutions brand voice. Then they merged, so I did it again for Experlogix.</p>
+          </div>
+        </div>
+        <h3 class="era era-web">Web</h3>
+        <div class="role">
+          <div class="role-left">
+            <div class="role-title">Web marketer</div>
+            <div class="role-org">Lafving</div>
+            <div class="role-dates">from January 2015</div>
+          </div>
+          <div class="role-right">
+            <p>When clients asked for websites and marketing collateral, I learned how to project manage, fill in talent gaps, and bring large projects to success on a budget.</p>
+            <div class="figures"><div class="figure"><strong>6</strong>small-client websites project managed, by 2017</div><div class="figure"><strong>3 jobs, 1 person</strong>Altavi, from 2015: sole copywriter, graphic designer and web developer</div></div>
+          </div>
+        </div>
+        <div class="role">
+          <div class="role-left">
+            <div class="role-title">Digital marketing project manager and content</div>
+            <div class="role-org">STRATACACHE</div>
+            <div class="role-dates">June 2021 – September 2022</div>
+          </div>
+          <div class="role-right">
+            <p>I was to lead content marketing efforts, but I took on additional, technical responsibilities as I demonstrated aptitude. Specifically: a content taxonomy, two brands' domains and DNS moved under one provider, and a Python script that published to Contentful. Also a Google Tag Manager setup that broke one March, with no original developers or any documentation to say why.</p>
+            <div class="figures"><div class="figure"><strong>58–59 to 85–94</strong>conversions, 2021 against Q1 and Q2 2022</div></div>
+          </div>
+        </div>
+        <h3 class="era era-wharton">Wharton</h3>
+        <div class="role">
+          <div class="role-left">
+            <div class="role-title">IT project leader</div>
+            <div class="role-dates">September 2022 – October 2024</div>
+          </div>
+          <div class="role-right">
+            <p>Led the attendance project from inception to School-wide deployment. Designed a custom feature, absence requests, that the vendor now uses in their production app. Salvaged half our app into a well-reviewed product, Class Recording Permissions.</p>
+          </div>
+        </div>
+        <div class="role">
+          <div class="role-left">
+            <div class="role-title">Senior IT project leader</div>
+            <div class="role-dates">October 2024 – present</div>
+          </div>
+          <div class="role-right">
+            <p>50% of my role focuses on AI. Lecture Recall, Wharton's course chatbot, from prototype to scale. Facelect, a private elections app. And ADIEU, which is how we are saying goodbye to Wharton Active Directory.</p>
+            <div class="figures"><div class="figure"><strong>over 200</strong>regular users of Lecture Recall</div><div class="figure"><strong>2×</strong>Facelect usage, 2024 to 2025, through two releases</div></div>
+          </div>
+        </div>
+        <div class="role">
+          <div class="role-left">
+            <div class="role-title">Off the clock</div>
+          </div>
+          <div class="role-right">
+            <p>Volunteer assistant coach, UPenn Fencing Team (2023 to 2024). Co-chair, AI Special Interest Group and AI Community of Practice (since 2023).</p>
+          </div>
+        </div>
+      </section>
     </div>
   </div>
 
   <!-- FOOTER -->
   <footer>
-    <div></div>
+    <div class="footer-copy">&copy; <span id="year">2026</span> Brandon Lafving</div>
     <div class="footer-links">
-      <a href="/pages/about.html">about</a>
-      <a href="/pages/products.html">products</a>
-      <a href="/pages/projects.html">projects</a>
-      <a href="/pages/talks.html">talks</a>
-      <a href="/pages/ideas.html">ideas</a>
-      <a href="/pages/stories.html">stories</a>
-      <a href="/pages/prototypes.html">prototypes</a>
+      <a href="mailto:brandon@lafving.com">brandon@lafving.com</a>
     </div>
   </footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 
   <script>
     (function () {

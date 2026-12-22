@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Work — Brandon Lafving</title>
+  <!-- link preview: scripts/add-meta.py -->
+  <meta name="description" content="Products, projects and prototypes by Brandon Lafving." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Brandon Lafving" />
+  <meta property="og:url" content="https://lafving.com/pages/work.html" />
+  <meta property="og:title" content="Work — Brandon Lafving" />
+  <meta property="og:description" content="Products, projects and prototypes by Brandon Lafving." />
+  <meta property="og:image" content="https://lafving.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Brandon Lafving, AI product owner and technical PM" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <!-- /link preview -->
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon" href="/favicon/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon/favicon-48.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="/favicon/favicon-64.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/favicon/favicon-180.png" />
+  <link rel="apple-touch-icon" sizes="128x128" href="/favicon/favicon-128.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/favicon/favicon-512.png" />
+  <meta name="theme-color" content="#0b0f15" />
+  <link rel="stylesheet" href="/fonts.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0b0f15; --bg-2: #111620; --bg-3: #181e2a; --bg-4: #1e2535;
+      --border: rgba(148,180,220,0.09); --border-hi: rgba(148,180,220,0.18);
+      --cyan: #4fc3f7; --cyan-dim: rgba(79,195,247,0.10);
+      --amber: #e8a048; --amber-dim: rgba(232,160,72,0.10);
+      --pink: #f06292; --pink-dim: rgba(240,98,146,0.10);
+      --green: #4dd0a8; --green-dim: rgba(77,208,168,0.10);
+      --text: #e4e8ef; --lead: #ccd6e0; --tagline: #b8c4d0;
+      --prose: #b0bcc9; --muted: #7a8799; --subdued: #5a6778;
+      --mono: 'IBM Plex Mono', monospace;
+      --display: 'Bricolage Grotesque', sans-serif;
+      --body: 'DM Sans', sans-serif;
+    }
+    body { background: var(--bg); color: var(--text); font-family: var(--body); font-size: 16px; line-height: 1.7; }
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 0 48px; height: 60px; background: rgba(13,16,20,0.90); backdrop-filter: blur(16px); border-bottom: 0.5px solid var(--border); }
+    .nav-logo { font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--cyan); letter-spacing: 0.12em; text-decoration: none; }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a { font-family: var(--mono); font-size: 11px; color: var(--muted); text-decoration: none; letter-spacing: 0.08em; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text); }
+    .page-outer { padding-top: 60px; }
+    .parent-page { padding: 80px 48px; max-width: 1100px; margin: 0 auto; }
+    .page-label { font-family: var(--mono); font-size: 10px; color: var(--cyan); letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 40px; display: flex; align-items: center; gap: 10px; }
+    .page-label::before { content: ''; display: inline-block; width: 20px; height: 0.5px; background: var(--cyan); opacity: 0.5; }
+    .page-heading { font-family: var(--display); font-size: clamp(28px, 3.5vw, 42px); font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; color: var(--text); margin-bottom: 16px; }
+    .page-subtitle { font-size: 14px; color: var(--muted); font-family: var(--mono); letter-spacing: 0.04em; margin-bottom: 48px; max-width: 560px; line-height: 1.7; }
+    .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 20px; }
+    .product-card { background: var(--bg-2); border: 0.5px solid var(--border); border-radius: 8px; padding: 32px; transition: border-color 0.2s, background 0.2s; display: flex; flex-direction: column; text-decoration: none; }
+    .product-card:hover { border-color: var(--border-hi); background: var(--bg-3); }
+    .product-card-accent { width: 3px; height: 32px; border-radius: 2px; margin-bottom: 20px; }
+    .accent-cyan  { background: var(--cyan); }
+    .accent-amber { background: var(--amber); }
+    .accent-pink  { background: var(--pink); }
+    .accent-green { background: var(--green); }
+    .product-name { font-family: var(--display); font-size: 20px; font-weight: 500; color: var(--text); margin-bottom: 6px; letter-spacing: -0.01em; }
+    .product-meta { font-family: var(--mono); font-size: 10px; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 16px; }
+    .product-desc { font-size: 14px; color: var(--muted); line-height: 1.7; flex: 1; margin-bottom: 20px; }
+    .product-chips { display: flex; flex-direction: column; gap: 8px; margin-top: auto; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .skill-chip { font-family: var(--mono); font-size: 10px; color: var(--muted); border: 0.5px solid var(--border-hi); border-radius: 3px; padding: 4px 10px; letter-spacing: 0.04em; }
+    .outcome-chip { font-family: var(--mono); font-size: 10px; color: var(--amber); background: var(--amber-dim); border: 0.5px solid rgba(232,160,72,0.2); border-radius: 3px; padding: 4px 10px; letter-spacing: 0.04em; }
+    footer { background: var(--bg); border-top: 0.5px solid var(--border); padding: 24px 48px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 12px 28px; }
+    .footer-links a { font-family: var(--mono); font-size: 11px; color: var(--subdued); text-decoration: none; letter-spacing: 0.06em; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--muted); }
+    .footer-copy { font-family: var(--mono); font-size: 11px; color: var(--subdued); letter-spacing: 0.06em; }
+    .group { margin-top: 64px; }
+    .group:first-of-type { margin-top: 32px; }
+    .group-heading { font-family: var(--display); font-size: 24px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.3; color: var(--text); margin-bottom: 8px; }
+    .group-note { font-size: 14px; color: var(--muted); font-family: var(--mono); letter-spacing: 0.04em; line-height: 1.7; margin-bottom: 24px; }
+    /* whole card is clickable through the title link, so a second link can sit inside it */
+    .product-card { position: relative; }
+    .product-name a { color: inherit; text-decoration: none; }
+    .product-name a::after { content: ''; position: absolute; inset: 0; border-radius: 8px; }
+    .product-desc a { position: relative; z-index: 1; color: var(--cyan); }
+    .prototypes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .idea-card { background: var(--bg-2); border: 0.5px solid var(--border); border-radius: 6px; padding: 26px; transition: border-color 0.2s, background 0.2s; text-decoration: none; }
+    .idea-card { position: relative; }
+    .idea-card:focus-within { border-color: var(--border-hi); }
+    .idea-card:hover { border-color: var(--border-hi); background: var(--bg-3); }
+    .idea-type { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 12px; }
+    .type-prototype { color: var(--cyan); }
+    .idea-title { font-family: var(--display); font-size: 16px; font-weight: 500; color: var(--text); margin-bottom: 10px; letter-spacing: -0.01em; line-height: 1.35; }
+    .idea-desc { font-size: 13px; color: var(--muted); line-height: 1.65; }
+    .idea-title a { color: inherit; text-decoration: none; }
+    .idea-title a::after { content: ''; position: absolute; inset: 0; border-radius: 6px; }
+    .card-links { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 14px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.04em; color: var(--cyan); }
+    .card-links a { position: relative; z-index: 1; color: var(--muted); text-decoration: none; }
+    .card-links a:hover { color: var(--text); }
+    .idea-status { font-family: var(--mono); font-size: 10px; color: var(--muted); margin-top: 14px; letter-spacing: 0.06em; }
+    @media (max-width: 680px) { nav { padding: 0 20px; } .parent-page { padding: 56px 20px; } footer { padding: 20px; } }
+
+    /* ── Mobile nav / hamburger ─────────────────────────────── */
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 22px;
+      height: 16px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      z-index: 101;
+    }
+    .nav-toggle span {
+      display: block;
+      width: 100%;
+      height: 1.5px;
+      background: var(--muted);
+      border-radius: 1px;
+      transition: background 0.2s, transform 0.25s, opacity 0.2s;
+      transform-origin: center;
+    }
+    .nav-toggle:hover span { background: var(--cyan); }
+    #site-nav.nav-open .nav-toggle span:nth-child(1) { transform: translateY(7.25px) rotate(45deg); background: var(--cyan); }
+    #site-nav.nav-open .nav-toggle span:nth-child(2) { opacity: 0; }
+    #site-nav.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-7.25px) rotate(-45deg); background: var(--cyan); }
+    #site-nav.nav-open .nav-links { display: flex; }
+    @media (max-width: 768px) {
+      .nav-toggle { display: flex; }
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 60px;
+        left: 0; right: 0;
+        background: rgba(13,16,20,0.97);
+        backdrop-filter: blur(20px);
+        border-bottom: 0.5px solid var(--border);
+        padding: 16px 0 24px;
+        gap: 0;
+        list-style: none;
+      }
+      .nav-links li { width: 100%; }
+      .nav-links a {
+        display: block;
+        padding: 12px 24px;
+        font-size: 12px;
+        letter-spacing: 0.12em;
+        color: var(--muted);
+        text-decoration: none;
+        transition: color 0.2s, background 0.2s;
+      }
+      .nav-links a:hover {
+        color: var(--cyan);
+        background: var(--cyan-dim);
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <nav id="site-nav">
+    <a class="nav-logo" href="/">LAFVING.COM</a>
+    <ul class="nav-links">
+      <li><a href="/pages/work.html">work</a></li>
+      <li><a href="/pages/talks.html">talks</a></li>
+      <li><a href="/pages/writing.html">writing</a></li>
+      <li><a href="/pages/about.html">about</a></li>
+    </ul>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+  <div class="page-outer">
+    <div class="parent-page">
+      <p class="page-label">work</p>
+      <h1 class="page-heading">Work</h1>
+      <section class="group">
+        <h2 class="group-heading">Products</h2>
+        <p class="group-note">Built, shipped, and still responsible for.</p>
+      <div class="product-grid">
+        <div class="product-card">
+          <div class="product-card-accent accent-cyan"></div>
+          <div class="product-name"><a href="/pages/product/lecture-recall.html">Lecture Recall</a></div>
+          <div class="product-meta">Wharton · 2023 – Present</div>
+          <div class="product-desc">Wharton's course chatbot. Over 200 regular users, with exposure to roughly 1,200 students in fall 2026. Now offered as a plugin for ChatGPT. <a href="https://onlinelibrary.wiley.com/doi/10.1002/sta4.70109" target="_blank" rel="noopener">published paper</a></div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-card-accent accent-amber"></div>
+          <div class="product-name"><a href="/pages/product/facelect.html">Facelect</a></div>
+          <div class="product-meta">Wharton · 2022 – Present</div>
+          <div class="product-desc">Wharton's private elections app. Usage doubled from 2024 to 2025, over two releases and a $3k development budget. Democracy, but cheap.</div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-card-accent accent-green"></div>
+          <div class="product-name"><a href="/pages/product/attendance-class-recording.html">Attendance &amp; Class Recording</a></div>
+          <div class="product-meta">Wharton · 2022 – 2024</div>
+          <div class="product-desc">We went shopping for a vendor to replace our attendance app. They now ship a feature I designed, and half of the old app lives on as Class Recording Permissions.</div>
+        </div>
+      </div>
+      </section>
+      <section class="group">
+        <h2 class="group-heading">Projects</h2>
+        <p class="group-note">Moving things through organizations.</p>
+      <div class="product-grid">
+        <div class="product-card">
+          <div class="product-card-accent accent-amber"></div>
+          <div class="product-name"><a href="/pages/project/adieu-active-directory.html">ADIEU AD Migration</a></div>
+          <div class="product-meta">Wharton · 2024 – Present</div>
+          <div class="product-desc">Wharton is saying goodbye to its Active Directory. I build the data pipelines that help front-of-house staff plan each machine's move.</div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-card-accent accent-pink"></div>
+          <div class="product-name"><a href="/pages/project/stratacache-digital-marketing.html">STRATACACHE Digital Marketing</a></div>
+          <div class="product-meta">STRATACACHE · 2021 – 2022</div>
+          <div class="product-desc">Hired to lead content marketing. Ended up in the DNS. Conversions went from 58–59 in 2021 to 85–94 in Q1 and Q2 2022.</div>
+        </div>
+      </div>
+      </section>
+      <section class="group">
+        <h2 class="group-heading">Prototypes</h2>
+        <p class="group-note">Homegrown experiments — code, tools, or systems built for myself.</p>
+      <div class="prototypes-grid">
+        <div class="idea-card">
+          <div class="idea-type type-prototype">Prototype</div>
+          <div class="idea-title"><a href="https://lafving-graph.web.app">Research Vault</a></div>
+          <div class="idea-desc">A unified research database: articles kept as markdown notes, processed with AI agents, and published as a graph you can explore in the browser.</div>
+          <div class="card-links"><span aria-hidden="true">open the graph →</span><a href="/pages/prototype/research.html">about</a></div>
+          <div class="idea-status">running</div>
+        </div>
+        <div class="idea-card">
+          <div class="idea-type type-prototype">Prototype</div>
+          <div class="idea-title"><a href="https://css.lafving.com/">Web Showcase</a></div>
+          <div class="idea-desc">What CSS, HTML, and browser JavaScript can do natively: 100 features with 250 live demos, from layout and color to motion and components.</div>
+          <div class="card-links"><span aria-hidden="true">css.lafving.com →</span></div>
+          <div class="idea-status">running</div>
+        </div>
+        <div class="idea-card">
+          <div class="idea-type type-prototype">Prototype</div>
+          <div class="idea-title"><a href="https://threejs.lafving.com/">Three.js Museum</a></div>
+          <div class="idea-desc">The native features of three.js, one at a time: 50 features with 105 live demos, each with code to edit and exercises to try.</div>
+          <div class="card-links"><span aria-hidden="true">threejs.lafving.com →</span></div>
+          <div class="idea-status">running</div>
+        </div>
+      </div>
+      </section>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-copy">&copy; <span id="year">2026</span> Brandon Lafving</div>
+    <div class="footer-links">
+      <a href="mailto:brandon@lafving.com">brandon@lafving.com</a>
+    </div>
+  </footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script>
+    (function () {
+      var nav    = document.getElementById('site-nav');
+      var toggle = nav.querySelector('.nav-toggle');
+      var links  = nav.querySelectorAll('.nav-links a');
+      toggle.addEventListener('click', function () {
+        var open = nav.classList.toggle('nav-open');
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      links.forEach(function (a) {
+        a.addEventListener('click', function () {
+          nav.classList.remove('nav-open');
+          toggle.setAttribute('aria-expanded', 'false');
+        });
+      });
+    })();
+  </script>
+
+</body>
+</html>

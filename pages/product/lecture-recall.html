@@ -60,6 +60,9 @@
     .child-body p:first-child { font-size: 19px; font-weight: 300; color: var(--lead); line-height: 1.75; }
     .child-body .pull { font-family: var(--display); font-size: 22px; font-weight: 300; color: var(--cyan); line-height: 1.5; border-left: 2px solid var(--cyan); padding-left: 20px; margin: 32px 0; opacity: 0.85; }
     .child-body ul { margin: 0 0 22px 20px; color: var(--prose); line-height: 1.7; }
+    .child-body ol { margin: 0 0 22px 20px; color: var(--prose); line-height: 1.7; }
+    .child-body h2 { font-family: var(--display); font-size: 24px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.3; color: var(--text); margin: 44px 0 14px; }
+    .child-body h3 { font-family: var(--display); font-size: 18px; font-weight: 500; line-height: 1.35; color: var(--lead); margin: 28px 0 10px; }
     .child-body li { margin-bottom: 6px; }
     .child-body blockquote { border-left: 2px solid var(--cyan); padding-left: 20px; margin: 22px 0; color: var(--lead); }
     .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
@@ -74,6 +77,7 @@
     .footer-links { display: flex; flex-wrap: wrap; gap: 12px 28px; }
     .footer-links a { font-family: var(--mono); font-size: 11px; color: var(--subdued); text-decoration: none; letter-spacing: 0.06em; transition: color 0.2s; }
     .footer-links a:hover { color: var(--muted); }
+    .footer-copy { font-family: var(--mono); font-size: 11px; color: var(--subdued); letter-spacing: 0.06em; }
     @media (max-width: 900px) { nav { padding: 0 24px; } .nav-links { gap: 24px; } }
     @media (max-width: 680px) { .child-page { padding: 56px 20px; } footer { padding: 20px; } }
 
@@ -136,19 +140,33 @@
       }
     }
 
+    .results { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 12px; }
+    .result { background: var(--bg-2); border: 0.5px solid var(--border); border-radius: 6px; padding: 20px; font-size: 14px; line-height: 1.55; color: var(--prose); }
+    .result strong { display: block; font-family: var(--display); font-size: 24px; font-weight: 500; line-height: 1.25; letter-spacing: -0.01em; color: var(--cyan); }
+    .flow-label { font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: 0.06em; margin: 24px 0 12px; }
+    .flow { display: flex; align-items: stretch; list-style: none; }
+    .child-body .flow { margin: 0; }
+    .child-body .flow li { position: relative; flex: 1 1 0; min-width: 0; margin: 0 28px 0 0; padding: 16px 14px; background: var(--bg-2); border: 0.5px solid var(--border-hi); border-radius: 6px; font-size: 13px; line-height: 1.5; color: var(--muted); }
+    .child-body .flow li:last-child { margin-right: 0; }
+    .flow strong { display: block; font-family: var(--display); font-size: 15px; font-weight: 500; line-height: 1.3; color: var(--text); margin-bottom: 4px; }
+    .flow li:not(:last-child)::after { content: '→'; position: absolute; top: 50%; right: -28px; width: 28px; text-align: center; transform: translateY(-50%); color: var(--cyan); font-family: var(--mono); font-size: 15px; }
+    @media (max-width: 680px) {
+      .results { grid-template-columns: 1fr; }
+      .flow { flex-direction: column; }
+      .child-body .flow li { margin: 0 0 30px; }
+      .child-body .flow li:last-child { margin-bottom: 0; }
+      .flow li:not(:last-child)::after { content: '↓'; top: auto; bottom: -30px; right: 0; left: 0; width: auto; height: 30px; line-height: 30px; transform: none; }
+    }
   </style>
 </head>
 <body>
   <nav id="site-nav">
     <a class="nav-logo" href="/">LAFVING.COM</a>
     <ul class="nav-links">
-      <li><a href="/pages/about.html">about</a></li>
-      <li><a href="/pages/products.html">products</a></li>
-      <li><a href="/pages/projects.html">projects</a></li>
+      <li><a href="/pages/work.html">work</a></li>
       <li><a href="/pages/talks.html">talks</a></li>
-      <li><a href="/pages/ideas.html">ideas</a></li>
-      <li><a href="/pages/stories.html">stories</a></li>
-      <li><a href="/pages/prototypes.html">prototypes</a></li>
+      <li><a href="/pages/writing.html">writing</a></li>
+      <li><a href="/pages/about.html">about</a></li>
     </ul>
     <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
       <span></span><span></span><span></span>
@@ -161,40 +179,63 @@
       <h1 class="child-heading">Lecture Recall</h1>
       <div class="child-meta">Wharton School &nbsp;·&nbsp; 2023 – Present</div>
       <div class="child-body">
-<p>In Summer, 2024, Pete Fader, perhaps the best Marketing Professor in the world, asked if we could build a custom chatbot for his course, Applied Probability Models in Marketing. The course is quant-heavy material, and to pass the course, much less get an "A," students need to review constantly. At that time, they could review 1) lecture videos, 2) course notes, or 3) ask a Teaching Assistant. Remove the TA option due to time constraints, and students were left with two relatively inefficient ways to study (by today's standards).</p>
-<h2>First try: AWS GenAI Innovation Center</h2>
+<div class="results">
+<div class="result"><strong>over 200</strong> regular users</div>
+<div class="result"><strong>roughly 1,200</strong> students with exposure to it in fall 2026</div>
+<div class="result">now offered as a <strong>plugin for ChatGPT</strong></div>
+</div>
+
+<h2>The problem</h2>
+<p>In Summer, 2024, Pete Fader, perhaps the best Marketing Professor in the world, asked if we could build a custom chatbot for his course, Applied Probability Models in Marketing. The course is quant-heavy material, and to pass the course, much less get an "A," students need to review constantly.</p>
+<h2>My role</h2>
+<p>I am the product manager. I took it from prototype to scale with our developers, faculty and the Information Security Office. Shawn Zamechek built the version that worked.</p>
+<h2>What happened</h2>
+<h3>First try: AWS GenAI Innovation Center</h3>
 <p>At the time, the idea of Retrieval Augmented Generation was pretty new and not well supported. We didn't even know whether performance would be / could be good enough for students to find it useful. We asked AWS if their GenAI Innovation Center would be interested in building the initial proof of concept. And they were! </p>
 <p>AWS built out our first prototype in about 8 weeks, and Pete immediately tested in his classes. While the web app did not meet our quality standards, it did show a lot of promise.  </p>
-<h2>Second Try: OpenAI EDU and a Custom GPT</h2>
+<h3>Second Try: OpenAI EDU and a Custom GPT</h3>
 <p>Meanwhile, WEMBA Vice Dean Richard Waterman was also interested in a custom course chatbot, so while Pete tested the prototype, we started work on our second try with Richard. </p>
 <p>Wharton was just onboarding OpenAI EDU for all MBA and WEMBA students, as well as faculty and staff. ChatGPT had this interesting feature called Custom GPTs, which allowed ChatGPT to use api calls and use the response in its answer. The Custom GPT approach was less stable, but it solved a lot of problems for us. OpenAI was a clear leader AND they had already designed the interface - with features like file uploads and custom instructions. </p>
-<p>Choosing the Custom GPT hybrid architecture significantly reduced our scope, which helped us identify new, gamechanging features on the backend. These included:<br />
-- Direct links to the on-demand videos for each chunk, so students would be able to review the response and then clickthrough to immediately validate the chatbot's response<br />
-- Semantic chunking (Shawn Zamechek came back from vacation with this idea, and the difference was immediately discernable)<br />
-- Course index on the metadata, so students could say, "What did Pete say about spikes in the second session?"</p>
+<p>Choosing the Custom GPT hybrid architecture significantly reduced our scope, which helped us identify new, gamechanging features on the backend. These included:</p>
+<ul>
+<li>Direct links to the on-demand videos for each chunk, so students would be able to review the response and then clickthrough to immediately validate the chatbot's response</li>
+<li>Semantic chunking (Shawn Zamechek came back from vacation with this idea, and the difference was immediately discernable)</li>
+<li>Course index on the metadata, so students could say, "What did Pete say about spikes in the second session?"</li>
+</ul>
 <p>Shawn Zamechek built out a prototype in just a few weeks that would serve as an intermediary between API calls, video ingestion, and our vector store. And the result definitely seemed like a win to us. We launched for Richard's Statistics course in Fall, and this approach was immediately validated by student approval and usage - particularly around exam periods.</p>
-<h2>Beta and Scaling</h2>
-<p>Since 2024 Fall, faculty and students have driven demand for Lecture Recall organically. Around 20 faculty use Lecture Recall, and we haven't lost any faculty so far. We are currently building a more scalable version, so that we can continue to satisfy demand. Wish us luck in Fall 2026! </p>
-<p>Richard recently published a paper on <a href="https://onlinelibrary.wiley.com/doi/10.1002/sta4.70109" style="color:var(--cyan);">Custom GPTs for Higher Ed</a> and named me as second author.</p>
+<h2>The result</h2>
+<p>This page used to say “Wish us luck in Fall 2026!” It worked. Roughly 1,200 students had exposure to Lecture Recall that fall, and over 200 people use it regularly.</p>
+<p>Richard published a paper on <a href="https://onlinelibrary.wiley.com/doi/10.1002/sta4.70109" style="color:var(--cyan);">Custom GPTs for Higher Ed</a> and named me as second author.</p>
+<h2>How it works</h2>
+<div class="flow-label">After class</div>
+<ol class="flow">
+<li><strong>Lecture video</strong></li>
+<li><strong>Semantic chunks</strong>split by meaning</li>
+<li><strong>Course index</strong>so “the second session” means something</li>
+<li><strong>Vector store</strong></li>
+</ol>
+
+<div class="flow-label">When a student asks</div>
+<ol class="flow">
+<li><strong>Question</strong>“What did Pete say about spikes in the second session?”</li>
+<li><strong>Custom GPT</strong>calls our API</li>
+<li><strong>Vector store</strong>finds the right chunks</li>
+<li><strong>Answer</strong>with a link to each video chunk, so students can check it</li>
+</ol>
       </div>
       <div class="chip-row" style="margin-top:32px;">
         <div class="chip-row"><span class="skill-chip">AWS Bedrock</span> <span class="skill-chip">RAG / Vector DB</span> <span class="skill-chip">Prompt engineering</span> <span class="skill-chip">Python</span> <span class="skill-chip">InfoSec negotiation</span></div>
       </div>
-<div class="chip-row"><span class="outcome-chip">Second author on Custom GPTs for higher education</span><span class="outcome-chip">First hybrid RAG architecture in higher education</span><span class="outcome-chip">v1.0 delivering Fall 2026</span></div>
+<div class="chip-row"><span class="outcome-chip">Second author on Custom GPTs for higher education</span><span class="outcome-chip">The first hybrid RAG architecture in higher education that we know of</span></div>
     </div>
   </div>
   <footer>
-    <div></div>
+    <div class="footer-copy">&copy; <span id="year">2026</span> Brandon Lafving</div>
     <div class="footer-links">
-      <a href="/pages/about.html">about</a>
-      <a href="/pages/products.html">products</a>
-      <a href="/pages/projects.html">projects</a>
-      <a href="/pages/talks.html">talks</a>
-      <a href="/pages/ideas.html">ideas</a>
-      <a href="/pages/stories.html">stories</a>
-      <a href="/pages/prototypes.html">prototypes</a>
+      <a href="mailto:brandon@lafving.com">brandon@lafving.com</a>
     </div>
   </footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
   <script>
     (function () {
       var nav    = document.getElementById('site-nav');

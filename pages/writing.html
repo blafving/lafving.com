@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Writing — Brandon Lafving</title>
+  <!-- link preview: scripts/add-meta.py -->
+  <meta name="description" content="Stories and ideas by Brandon Lafving." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Brandon Lafving" />
+  <meta property="og:url" content="https://lafving.com/pages/writing.html" />
+  <meta property="og:title" content="Writing — Brandon Lafving" />
+  <meta property="og:description" content="Stories and ideas by Brandon Lafving." />
+  <meta property="og:image" content="https://lafving.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Brandon Lafving, AI product owner and technical PM" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <!-- /link preview -->
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon" href="/favicon/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon/favicon-48.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="/favicon/favicon-64.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/favicon/favicon-180.png" />
+  <link rel="apple-touch-icon" sizes="128x128" href="/favicon/favicon-128.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/favicon/favicon-512.png" />
+  <meta name="theme-color" content="#0b0f15" />
+  <link rel="stylesheet" href="/fonts.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0b0f15; --bg-2: #111620; --bg-3: #181e2a; --bg-4: #1e2535;
+      --border: rgba(148,180,220,0.09); --border-hi: rgba(148,180,220,0.18);
+      --cyan: #4fc3f7; --cyan-dim: rgba(79,195,247,0.10);
+      --amber: #e8a048; --amber-dim: rgba(232,160,72,0.10);
+      --pink: #f06292; --pink-dim: rgba(240,98,146,0.10);
+      --green: #4dd0a8; --green-dim: rgba(77,208,168,0.10);
+      --text: #e4e8ef; --lead: #ccd6e0; --tagline: #b8c4d0;
+      --prose: #b0bcc9; --muted: #7a8799; --subdued: #5a6778;
+      --mono: 'IBM Plex Mono', monospace;
+      --display: 'Bricolage Grotesque', sans-serif;
+      --body: 'DM Sans', sans-serif;
+    }
+    body { background: var(--bg); color: var(--text); font-family: var(--body); font-size: 16px; line-height: 1.7; }
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 0 48px; height: 60px; background: rgba(13,16,20,0.90); backdrop-filter: blur(16px); border-bottom: 0.5px solid var(--border); }
+    .nav-logo { font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--cyan); letter-spacing: 0.12em; text-decoration: none; }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a { font-family: var(--mono); font-size: 11px; color: var(--muted); text-decoration: none; letter-spacing: 0.08em; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text); }
+    .page-outer { padding-top: 60px; }
+    .parent-page { padding: 80px 48px; max-width: 1100px; margin: 0 auto; }
+    .page-label { font-family: var(--mono); font-size: 10px; color: var(--cyan); letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 40px; display: flex; align-items: center; gap: 10px; }
+    .page-label::before { content: ''; display: inline-block; width: 20px; height: 0.5px; background: var(--cyan); opacity: 0.5; }
+    .page-heading { font-family: var(--display); font-size: clamp(28px, 3.5vw, 42px); font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; color: var(--text); margin-bottom: 16px; }
+    .page-subtitle { font-size: 14px; color: var(--muted); font-family: var(--mono); letter-spacing: 0.04em; margin-bottom: 48px; max-width: 560px; line-height: 1.7; }
+    .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 20px; }
+    .product-card { background: var(--bg-2); border: 0.5px solid var(--border); border-radius: 8px; padding: 32px; transition: border-color 0.2s, background 0.2s; display: flex; flex-direction: column; text-decoration: none; }
+    .product-card:hover { border-color: var(--border-hi); background: var(--bg-3); }
+    .product-card-accent { width: 3px; height: 32px; border-radius: 2px; margin-bottom: 20px; }
+    .accent-cyan  { background: var(--cyan); }
+    .accent-amber { background: var(--amber); }
+    .accent-pink  { background: var(--pink); }
+    .accent-green { background: var(--green); }
+    .product-name { font-family: var(--display); font-size: 20px; font-weight: 500; color: var(--text); margin-bottom: 6px; letter-spacing: -0.01em; }
+    .product-meta { font-family: var(--mono); font-size: 10px; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 16px; }
+    .product-desc { font-size: 14px; color: var(--muted); line-height: 1.7; flex: 1; margin-bottom: 20px; }
+    .product-chips { display: flex; flex-direction: column; gap: 8px; margin-top: auto; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .skill-chip { font-family: var(--mono); font-size: 10px; color: var(--muted); border: 0.5px solid var(--border-hi); border-radius: 3px; padding: 4px 10px; letter-spacing: 0.04em; }
+    .outcome-chip { font-family: var(--mono); font-size: 10px; color: var(--amber); background: var(--amber-dim); border: 0.5px solid rgba(232,160,72,0.2); border-radius: 3px; padding: 4px 10px; letter-spacing: 0.04em; }
+    footer { background: var(--bg); border-top: 0.5px solid var(--border); padding: 24px 48px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 12px 28px; }
+    .footer-links a { font-family: var(--mono); font-size: 11px; color: var(--subdued); text-decoration: none; letter-spacing: 0.06em; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--muted); }
+    .footer-copy { font-family: var(--mono); font-size: 11px; color: var(--subdued); letter-spacing: 0.06em; }
+    .group { margin-top: 64px; }
+    .group:first-of-type { margin-top: 32px; }
+    .group-heading { font-family: var(--display); font-size: 24px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.3; color: var(--text); margin-bottom: 8px; }
+    .group-note { font-size: 14px; color: var(--muted); font-family: var(--mono); letter-spacing: 0.04em; line-height: 1.7; margin-bottom: 24px; }
+    .stories-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .idea-card { background: var(--bg-2); border: 0.5px solid var(--border); border-radius: 6px; padding: 26px; transition: border-color 0.2s, background 0.2s; text-decoration: none; }
+    .idea-card:hover { border-color: var(--border-hi); background: var(--bg-3); }
+    .idea-title { font-family: var(--display); font-size: 16px; font-weight: 500; color: var(--text); margin-bottom: 10px; letter-spacing: -0.01em; line-height: 1.35; }
+    .idea-desc { font-size: 13px; color: var(--muted); line-height: 1.65; }
+    .story-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .story-tag { font-family: var(--mono); font-size: 9px; color: var(--cyan); opacity: 0.6; letter-spacing: 0.06em; }
+    .ideas-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .idea-type { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 12px; }
+    .type-essay   { color: var(--cyan); }
+    .type-exp     { color: var(--amber); }
+    .type-product { color: var(--pink); }
+    .type-research { color: var(--green); }
+    .idea-status { font-family: var(--mono); font-size: 10px; color: var(--muted); margin-top: 14px; letter-spacing: 0.06em; }
+    .ideas-note { margin-top: 32px; padding: 20px 24px; border: 0.5px solid var(--border); border-radius: 6px; background: var(--bg-2); font-family: var(--mono); font-size: 12px; color: var(--muted); letter-spacing: 0.02em; }
+    .ideas-note span { color: var(--cyan); }
+    @media (max-width: 680px) { nav { padding: 0 20px; } .parent-page { padding: 56px 20px; } footer { padding: 20px; } }
+
+    /* ── Mobile nav / hamburger ─────────────────────────────── */
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 22px;
+      height: 16px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      z-index: 101;
+    }
+    .nav-toggle span {
+      display: block;
+      width: 100%;
+      height: 1.5px;
+      background: var(--muted);
+      border-radius: 1px;
+      transition: background 0.2s, transform 0.25s, opacity 0.2s;
+      transform-origin: center;
+    }
+    .nav-toggle:hover span { background: var(--cyan); }
+    #site-nav.nav-open .nav-toggle span:nth-child(1) { transform: translateY(7.25px) rotate(45deg); background: var(--cyan); }
+    #site-nav.nav-open .nav-toggle span:nth-child(2) { opacity: 0; }
+    #site-nav.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-7.25px) rotate(-45deg); background: var(--cyan); }
+    #site-nav.nav-open .nav-links { display: flex; }
+    @media (max-width: 768px) {
+      .nav-toggle { display: flex; }
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 60px;
+        left: 0; right: 0;
+        background: rgba(13,16,20,0.97);
+        backdrop-filter: blur(20px);
+        border-bottom: 0.5px solid var(--border);
+        padding: 16px 0 24px;
+        gap: 0;
+        list-style: none;
+      }
+      .nav-links li { width: 100%; }
+      .nav-links a {
+        display: block;
+        padding: 12px 24px;
+        font-size: 12px;
+        letter-spacing: 0.12em;
+        color: var(--muted);
+        text-decoration: none;
+        transition: color 0.2s, background 0.2s;
+      }
+      .nav-links a:hover {
+        color: var(--cyan);
+        background: var(--cyan-dim);
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <nav id="site-nav">
+    <a class="nav-logo" href="/">LAFVING.COM</a>
+    <ul class="nav-links">
+      <li><a href="/pages/work.html">work</a></li>
+      <li><a href="/pages/talks.html">talks</a></li>
+      <li><a href="/pages/writing.html">writing</a></li>
+      <li><a href="/pages/about.html">about</a></li>
+    </ul>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+  <div class="page-outer">
+    <div class="parent-page">
+      <p class="page-label">writing</p>
+      <h1 class="page-heading">Writing</h1>
+      <section class="group">
+        <h2 class="group-heading">Stories</h2>
+        <p class="group-note">Narrative content — on technology and on myself.</p>
+      <div class="stories-grid">
+        <a href="/pages/story/at-wharton.html" class="idea-card">
+          <div class="idea-title">At Wharton, owning AI from concept to production</div>
+          <div class="idea-desc">AI products from chatbot to elections to attendance — from idea to shipping.</div>
+          <div class="story-tags"><span class="story-tag">Wharton</span><span class="story-tag">AI</span><span class="story-tag">ownership</span></div>
+        </a>
+        <a href="/pages/story/catching-up-to-me.html" class="idea-card">
+          <div class="idea-title">Am I keeping up with AI, or is AI catching up to me?</div>
+          <div class="idea-desc">Every week, the world was built a little more for creative-technical explorers.</div>
+          <div class="story-tags"><span class="story-tag">AGI</span><span class="story-tag">creative-technical</span></div>
+        </a>
+        <a href="/pages/story/dallas-to-princeton.html" class="idea-card">
+          <div class="idea-title">Dallas to Princeton, and how a poet fell for technology</div>
+          <div class="idea-desc">Comparative Literature, Sci-Fi, and the strange path to tech.</div>
+          <div class="story-tags"><span class="story-tag">origin</span><span class="story-tag">literature</span></div>
+        </a>
+        <a href="/pages/story/decade-of-writing.html" class="idea-card">
+          <div class="idea-title">A decade of writing, and the curiosity that pulled me out of it</div>
+          <div class="idea-desc">B2B copy, brand voice, content strategy — and the machinery behind the words.</div>
+          <div class="story-tags"><span class="story-tag">copywriting</span><span class="story-tag">career-shift</span></div>
+        </a>
+        <a href="/pages/story/fencer-to-product-owner.html" class="idea-card">
+          <div class="idea-title">Fencer to product owner</div>
+          <div class="idea-desc">Nationally ranked fencer, Comparative Lit degree, and the discipline that carried me forward.</div>
+          <div class="story-tags"><span class="story-tag">fencing</span><span class="story-tag">Princeton</span><span class="story-tag">comparative-literature</span></div>
+        </a>
+        <a href="/pages/story/what-im-looking-for.html" class="idea-card">
+          <div class="idea-title">What I'm looking for next</div>
+          <div class="idea-desc">An AI product that deserves real ownership. Fast-paced, competitive, consequential.</div>
+          <div class="story-tags"><span class="story-tag">intent</span><span class="story-tag">product-role</span></div>
+        </a>
+        <a href="/pages/story/what-it-takes.html" class="idea-card">
+          <div class="idea-title">What it takes to ship an AI product right now</div>
+          <div class="idea-desc">Obsolescence, second-mover risk, hype — and the moat that protects against them.</div>
+          <div class="story-tags"><span class="story-tag">shipping</span><span class="story-tag">risk</span><span class="story-tag">moat</span></div>
+        </a>
+      </div>
+      </section>
+      <section class="group">
+        <h2 class="group-heading">Ideas</h2>
+        <p class="group-note">Lab notebook — essays, experiments, and product ideas on AI, agents, and building.</p>
+      <div class="ideas-grid">
+        <a href="/pages/idea/thinking-with-machines.html" class="idea-card">
+          <div class="idea-type type-essay">Essay</div>
+          <div class="idea-title">What does it mean to think with a machine?</div>
+          <div class="idea-desc">Philosophy of technology meets the LLM moment.</div>
+          <div class="idea-status">in-progress</div>
+        </a>
+        <a href="/pages/idea/claude-vs-codex-vs-opencode.html" class="idea-card">
+          <div class="idea-type type-exp">Experiment</div>
+          <div class="idea-title">Claude vs. Codex vs. Opencode: a practitioner's notes</div>
+          <div class="idea-desc">A working log of how these tools actually behave.</div>
+          <div class="idea-status">// ongoing</div>
+        </a>
+        <a href="/pages/idea/async-ai-office-hours.html" class="idea-card">
+          <div class="idea-type type-product">Product idea</div>
+          <div class="idea-title">The case for async AI office hours</div>
+          <div class="idea-desc">RAG + persona modeling for expert judgment at scale.</div>
+          <div class="idea-status">in-progress</div>
+        </a>
+        <a href="/pages/idea/slow-down-chatbot-build.html" class="idea-card">
+          <div class="idea-type type-research">Research</div>
+          <div class="idea-title">When to slow down your chatbot build</div>
+          <div class="idea-desc">What Lecture Recall taught me about building AI that holds up.</div>
+          <div class="idea-status">writing-up</div>
+        </a>
+        <a href="/pages/idea/bedrock-for-pms.html" class="idea-card">
+          <div class="idea-type type-exp">Experiment</div>
+          <div class="idea-title">AWS Bedrock for the time-constrained PM</div>
+          <div class="idea-desc">What you can build with Bedrock without a full-time ML engineer.</div>
+          <div class="idea-status">drafting</div>
+        </a>
+        <a href="/pages/idea/shape-of-attention.html" class="idea-card">
+          <div class="idea-type type-essay">Essay</div>
+          <div class="idea-title">Technology and the shape of attention</div>
+          <div class="idea-desc">Heidegger, Stiegler, Ellul in contact with the AI moment.</div>
+          <div class="idea-status">outline</div>
+        </a>
+      </div>
+      <div class="ideas-note"><span>// more arriving</span> &nbsp;·&nbsp; this is a live space, not an archive</div>
+      </section>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-copy">&copy; <span id="year">2026</span> Brandon Lafving</div>
+    <div class="footer-links">
+      <a href="mailto:brandon@lafving.com">brandon@lafving.com</a>
+    </div>
+  </footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script>
+    (function () {
+      var nav    = document.getElementById('site-nav');
+      var toggle = nav.querySelector('.nav-toggle');
+      var links  = nav.querySelectorAll('.nav-links a');
+      toggle.addEventListener('click', function () {
+        var open = nav.classList.toggle('nav-open');
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      links.forEach(function (a) {
+        a.addEventListener('click', function () {
+          nav.classList.remove('nav-open');
+          toggle.setAttribute('aria-expanded', 'false');
+        });
+      });
+    })();
+  </script>
+
+</body>
+</html>

@@ -56,6 +56,9 @@ CSS = """
     .child-body p:first-child { font-size: 19px; font-weight: 300; color: var(--lead); line-height: 1.75; }
     .child-body .pull { font-family: var(--display); font-size: 22px; font-weight: 300; color: var(--cyan); line-height: 1.5; border-left: 2px solid var(--cyan); padding-left: 20px; margin: 32px 0; opacity: 0.85; }
     .child-body ul { margin: 0 0 22px 20px; color: var(--prose); line-height: 1.7; }
+    .child-body ol { margin: 0 0 22px 20px; color: var(--prose); line-height: 1.7; }
+    .child-body h2 { font-family: var(--display); font-size: 24px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.3; color: var(--text); margin: 44px 0 14px; }
+    .child-body h3 { font-family: var(--display); font-size: 18px; font-weight: 500; line-height: 1.35; color: var(--lead); margin: 28px 0 10px; }
     .child-body li { margin-bottom: 6px; }
     .child-body blockquote { border-left: 2px solid var(--cyan); padding-left: 20px; margin: 22px 0; color: var(--lead); }
     .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
@@ -70,6 +73,7 @@ CSS = """
     .footer-links { display: flex; flex-wrap: wrap; gap: 12px 28px; }
     .footer-links a { font-family: var(--mono); font-size: 11px; color: var(--subdued); text-decoration: none; letter-spacing: 0.06em; transition: color 0.2s; }
     .footer-links a:hover { color: var(--muted); }
+    .footer-copy { font-family: var(--mono); font-size: 11px; color: var(--subdued); letter-spacing: 0.06em; }
     @media (max-width: 900px) { nav { padding: 0 24px; } .nav-links { gap: 24px; } }
     @media (max-width: 680px) { .child-page { padding: 56px 20px; } footer { padding: 20px; } }
 
@@ -134,16 +138,33 @@ CSS = """
 
 """
 
+# Result figures and step diagrams, used by product pages that have them
+PRODUCT_CSS = """    .results { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 12px; }
+    .result { background: var(--bg-2); border: 0.5px solid var(--border); border-radius: 6px; padding: 20px; font-size: 14px; line-height: 1.55; color: var(--prose); }
+    .result strong { display: block; font-family: var(--display); font-size: 24px; font-weight: 500; line-height: 1.25; letter-spacing: -0.01em; color: var(--cyan); }
+    .flow-label { font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: 0.06em; margin: 24px 0 12px; }
+    .flow { display: flex; align-items: stretch; list-style: none; }
+    .child-body .flow { margin: 0; }
+    .child-body .flow li { position: relative; flex: 1 1 0; min-width: 0; margin: 0 28px 0 0; padding: 16px 14px; background: var(--bg-2); border: 0.5px solid var(--border-hi); border-radius: 6px; font-size: 13px; line-height: 1.5; color: var(--muted); }
+    .child-body .flow li:last-child { margin-right: 0; }
+    .flow strong { display: block; font-family: var(--display); font-size: 15px; font-weight: 500; line-height: 1.3; color: var(--text); margin-bottom: 4px; }
+    .flow li:not(:last-child)::after { content: '→'; position: absolute; top: 50%; right: -28px; width: 28px; text-align: center; transform: translateY(-50%); color: var(--cyan); font-family: var(--mono); font-size: 15px; }
+    @media (max-width: 680px) {
+      .results { grid-template-columns: 1fr; }
+      .flow { flex-direction: column; }
+      .child-body .flow li { margin: 0 0 30px; }
+      .child-body .flow li:last-child { margin-bottom: 0; }
+      .flow li:not(:last-child)::after { content: '↓'; top: auto; bottom: -30px; right: 0; left: 0; width: auto; height: 30px; line-height: 30px; transform: none; }
+    }
+"""
+
 NAV_HTML = """  <nav id="site-nav">
     <a class="nav-logo" href="/">LAFVING.COM</a>
     <ul class="nav-links">
-      <li><a href="/pages/about.html">about</a></li>
-      <li><a href="/pages/products.html">products</a></li>
-      <li><a href="/pages/projects.html">projects</a></li>
+      <li><a href="/pages/work.html">work</a></li>
       <li><a href="/pages/talks.html">talks</a></li>
-      <li><a href="/pages/ideas.html">ideas</a></li>
-      <li><a href="/pages/stories.html">stories</a></li>
-      <li><a href="/pages/prototypes.html">prototypes</a></li>
+      <li><a href="/pages/writing.html">writing</a></li>
+      <li><a href="/pages/about.html">about</a></li>
     </ul>
     <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
       <span></span><span></span><span></span>
@@ -151,17 +172,12 @@ NAV_HTML = """  <nav id="site-nav">
   </nav>"""
 
 FOOTER_HTML = """  <footer>
-    <div></div>
+    <div class="footer-copy">&copy; <span id="year">2026</span> Brandon Lafving</div>
     <div class="footer-links">
-      <a href="/pages/about.html">about</a>
-      <a href="/pages/products.html">products</a>
-      <a href="/pages/projects.html">projects</a>
-      <a href="/pages/talks.html">talks</a>
-      <a href="/pages/ideas.html">ideas</a>
-      <a href="/pages/stories.html">stories</a>
-      <a href="/pages/prototypes.html">prototypes</a>
+      <a href="mailto:brandon@lafving.com">brandon@lafving.com</a>
     </div>
   </footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
   <script>
     (function () {
       var nav    = document.getElementById('site-nav');
@@ -272,7 +288,7 @@ def generate_product_page(fm, body):
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{name} — Products | Brandon Lafving</title>
 {HEAD_HTML}  <style>
-{CSS}  </style>
+{CSS}{PRODUCT_CSS}  </style>
 </head>
 <body>
 {NAV_HTML}

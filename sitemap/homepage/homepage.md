@@ -2,8 +2,8 @@
 hero_eyebrow: "Nice to meet you."
 hero_name: "I'm Brandon."
 hero_tagline: |
-  While everyone argues about whether we've reached AGI yet,
-  I help teams prototype and deploy AI products.
+  Project manager for Wharton Computing, the Wharton School's technology organization, in Philadelphia, PA.
+  Product manager for Lecture Recall, our course chatbot, with over 200 regular users.
 hero_cta_primary: { label: "Read on", href: "#pitch" }
 hero_cta_outline: { label: "Connect", href: "#connect" }
 
@@ -11,22 +11,17 @@ pitch_question: "Am I keeping up with AI… or is AI catching up to me?"
 
 pitch_bubbles:
   - kicker: null
-    body: "Every week, I feel like the world was built just a little bit more for people like me. People with creative ideas and technical aptitude, active explorers who love to work from high level features all the way down to the codebase."
+    body: "Every week, I feel like the world was built just a little bit more for people like me. Then something like this happens. AWS built our first Lecture Recall prototype in about 8 weeks, and it did not meet our quality standards. Our second try launched that fall."
   - kicker: "What it takes"
-    body: "It has never been easier to get a prototype up and running, but it has never been more challenging to know what to build, and when."
-  - kicker: null
-    body: "I thrive in this environment because every day: 
-    1. I actively explore and push ai, so I know its uses, limitations, workarounds, and mitigations. 
-    2. I build and prototype ai-driven solutions, reaching for the newest products, packages, and processes to get the most value. 
-    3. I stay grounded in a near-term future, where ai continues to be imperfect but increasingly useful."
+    body: "It has never been easier to get a prototype up and running, but it has never been more challenging to build a viable product that won't be stolen from you."
 
 pitch_risks:
-  - { num: "01", text: "Obsolescence before UAT" }
-  - { num: "02", text: "Second mover (first loser)" }
-  - { num: "03", text: "Your plans were made on hype" }
-  - { num: "04", text: "…and everything else your industry has worried about for decades" }
+  - { num: "01", text: "Obsolescence before UAT", note: "Lecture Recall started as a web app. Then it was a Custom GPT. Now it is a ChatGPT plugin too." }
+  - { num: "02", text: "Second mover (first loser)", note: "Unless you let the first mover do the work. OpenAI had already designed the interface, so we used it and put our time into the backend." }
+  - { num: "03", text: "Your plans were made on hype", note: "We did not know whether students would find it useful. So Pete Fader tested the prototype in his classes." }
+  - { num: "04", text: "…and everything else your industry has worried about for decades", note: "Mine was a Google Tag Manager setup that broke in late March, with no original developers and no documentation." }
 
-pitch_close: "Thank you for taking the time to read. Please enjoy the experience of being here, and connect if you see value."
+pitch_close: "Thank you for taking the time to read."
 
 status_message: "open to AI product and technical project management roles · Philadelphia, PA"
 ---

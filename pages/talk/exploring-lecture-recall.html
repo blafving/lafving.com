@@ -63,6 +63,7 @@
     .footer-links { display: flex; flex-wrap: wrap; gap: 12px 28px; }
     .footer-links a { font-family: var(--mono); font-size: 11px; color: var(--subdued); text-decoration: none; letter-spacing: 0.06em; transition: color 0.2s; }
     .footer-links a:hover { color: var(--muted); }
+    .footer-copy { font-family: var(--mono); font-size: 11px; color: var(--subdued); letter-spacing: 0.06em; }
     @media (max-width: 900px) { nav { padding: 0 24px; } .nav-links { gap: 24px; } }
     @media (max-width: 680px) { .child-page { padding: 56px 20px; } footer { padding: 20px; } }
 
@@ -130,13 +131,10 @@
   <nav id="site-nav">
     <a class="nav-logo" href="/">LAFVING.COM</a>
     <ul class="nav-links">
-      <li><a href="/pages/about.html">about</a></li>
-      <li><a href="/pages/products.html">products</a></li>
-      <li><a href="/pages/projects.html">projects</a></li>
+      <li><a href="/pages/work.html">work</a></li>
       <li><a href="/pages/talks.html">talks</a></li>
-      <li><a href="/pages/ideas.html">ideas</a></li>
-      <li><a href="/pages/stories.html">stories</a></li>
-      <li><a href="/pages/prototypes.html">prototypes</a></li>
+      <li><a href="/pages/writing.html">writing</a></li>
+      <li><a href="/pages/about.html">about</a></li>
     </ul>
     <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
       <span></span><span></span><span></span>
@@ -154,17 +152,12 @@
     </div>
   </div>
   <footer>
-    <div></div>
+    <div class="footer-copy">&copy; <span id="year">2026</span> Brandon Lafving</div>
     <div class="footer-links">
-      <a href="/pages/about.html">about</a>
-      <a href="/pages/products.html">products</a>
-      <a href="/pages/projects.html">projects</a>
-      <a href="/pages/talks.html">talks</a>
-      <a href="/pages/ideas.html">ideas</a>
-      <a href="/pages/stories.html">stories</a>
-      <a href="/pages/prototypes.html">prototypes</a>
+      <a href="mailto:brandon@lafving.com">brandon@lafving.com</a>
     </div>
   </footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
   <script>
     (function () {
       var nav    = document.getElementById('site-nav');

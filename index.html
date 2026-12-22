@@ -335,6 +335,14 @@
       line-height: 1.55;
     }
 
+    .risk-note {
+      display: block;
+      margin-top: 8px;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
     .pitch-close {
       font-size: 15px;
       font-weight: 300;
@@ -493,6 +501,12 @@
       border-color: var(--border-hi);
       background: var(--bg-3);
     }
+
+    /* whole card is clickable through the title link, so a second link can sit inside it */
+    .product-card { position: relative; }
+    .product-name a { color: inherit; text-decoration: none; }
+    .product-name a::after { content: ''; position: absolute; inset: 0; border-radius: 8px; }
+    .product-desc a { position: relative; z-index: 1; color: var(--cyan); }
 
     .product-card-accent {
       width: 3px;
@@ -878,6 +892,7 @@
     }
 
     .footer-links a:hover { color: var(--muted); }
+    .footer-copy { font-family: var(--mono); font-size: 11px; color: var(--subdued); letter-spacing: 0.06em; }
 
     /* ─── ANIMATIONS ──────────────────────────────────── */
     @keyframes fadeUp {
@@ -1021,14 +1036,10 @@
   <nav id="site-nav">
     <a class="nav-logo" href="#">LAFVING.COM</a>
     <ul class="nav-links">
-      <li><a href="pages/about.html">about</a></li>
-      <li><a href="pages/products.html">products</a></li>
-      <li><a href="pages/projects.html">projects</a></li>
-      <li><a href="pages/talks.html">talks</a></li>
-      <li><a href="pages/stories.html">stories</a></li>
-      <li><a href="pages/prototypes.html">prototypes</a></li>
-      <li><a href="pages/ideas.html">ideas</a></li>
-      <li><a href="mailto:brandon@lafving.com">connect</a></li>
+      <li><a href="/pages/work.html">work</a></li>
+      <li><a href="/pages/talks.html">talks</a></li>
+      <li><a href="/pages/writing.html">writing</a></li>
+      <li><a href="/pages/about.html">about</a></li>
     </ul>
     <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
       <span></span><span></span><span></span>
@@ -1040,7 +1051,7 @@
     <div class="hero-content">
       <p class="hero-eyebrow">Nice to meet you.</p>
       <h1 class="hero-name">I'm Brandon.</h1>
-      <p class="hero-tagline"></p>
+      <p class="hero-tagline">Project manager for Wharton Computing, the Wharton School's technology organization, in Philadelphia, PA. Product manager for Lecture Recall, our course chatbot, with over 200 regular users.</p>
       <div class="hero-ctas">
         <a href="#pitch" class="btn-primary">Read on</a>
         <a href="mailto:brandon@lafving.com" class="btn-outline">Connect</a>
@@ -1061,7 +1072,7 @@
     <!-- Bubble 2: prose drift left -->
     <div class="bubble bubble-drift-left">
       <div class="bubble-inner">
-        <p>Every week, I feel like the world was built just a little bit more for people like me. People with creative ideas and technical curiosity, active explorers with a sense of beauty and a will to win.</p>
+        <p>Every week, I feel like the world was built just a little bit more for people like me. Then something like this happens. AWS built our first Lecture Recall prototype in about 8 weeks, and it did not meet our quality standards. Our second try launched that fall.</p>
       </div>
     </div>
 
@@ -1073,32 +1084,25 @@
       </div>
     </div>
 
-    <!-- Bubble 4: full-width text, slightly right-drifted -->
-    <div class="bubble bubble-drift-right">
-      <div class="bubble-inner">
-        <p>In that kind of environment, you want someone who is completely immersed in the tech, who has a working theory built on personal experience and facts. That person will have an intuition for what's really possible now — and grounded technical reasoning for what will likely be possible a year from now. Only a person like that will be able to prioritize the features and understand the largest risks to your product.</p>
-      </div>
-    </div>
-
     <!-- Bubble 5: risks -->
     <div class="bubble bubble-risks">
-      <div class="risks-kicker">Which are:</div>
+      <div class="risks-kicker">The risks:</div>
       <div class="risk-grid">
         <div class="risk-item">
           <span class="risk-num">01</span>
-          <span class="risk-text">Obsolescence before UAT</span>
+          <span class="risk-text">Obsolescence before UAT<span class="risk-note">Lecture Recall started as a web app. Then it was a Custom GPT. Now it is a ChatGPT plugin too.</span></span>
         </div>
         <div class="risk-item">
           <span class="risk-num">02</span>
-          <span class="risk-text">Second mover (first loser)</span>
+          <span class="risk-text">Second mover (first loser)<span class="risk-note">Unless you let the first mover do the work. OpenAI had already designed the interface, so we used it and put our time into the backend.</span></span>
         </div>
         <div class="risk-item">
           <span class="risk-num">03</span>
-          <span class="risk-text">Your plans were made on hype</span>
+          <span class="risk-text">Your plans were made on hype<span class="risk-note">We did not know whether students would find it useful. So Pete Fader tested the prototype in his classes.</span></span>
         </div>
         <div class="risk-item">
           <span class="risk-num">04</span>
-          <span class="risk-text">&hellip;and everything else your industry has worried about for decades</span>
+          <span class="risk-text">&hellip;and everything else your industry has worried about for decades<span class="risk-note">Mine was a Google Tag Manager setup that broke in late March, with no original developers and no documentation.</span></span>
         </div>
       </div>
     </div>
@@ -1106,7 +1110,7 @@
     <!-- Bubble 6: close — left-drifted, quiet -->
     <div class="bubble bubble-drift-left">
       <div class="bubble-inner">
-        <p class="pitch-close">Thank you for taking the time to read. Please enjoy the experience of being here, and connect if you see value.</p>
+        <p class="pitch-close">Thank you for taking the time to read.</p>
       </div>
     </div>
 
@@ -1117,7 +1121,7 @@
       <p class="section-label">about</p>
       <div class="section-heading">Brandon Lafving</div>
       <p style="font-size:17px; color: var(--prose); line-height: 1.75; max-width: 600px; margin-bottom: 16px;">
-        AI product owner at Wharton. Princeton '06, fencer, writer. Building at the intersection of language, technology, and human need.
+        Project manager for Wharton Computing, product manager for Lecture Recall. Princeton '06, fencer, writer.
       </p>
       <p style="font-size:13px; color: var(--subdued); font-family: var(--mono); margin-bottom: 24px;">
         Co-chair, AI SIG &amp; AI Community of Practice · UPenn &nbsp;·&nbsp; B2B copy · fencer &nbsp;·&nbsp; tech
@@ -1136,26 +1140,26 @@
       </p>
       <div class="product-grid">
 
-        <a href="pages/product/lecture-recall.html" class="product-card">
+        <div class="product-card">
           <div class="product-card-accent accent-cyan"></div>
-          <div class="product-name">Lecture Recall</div>
+          <div class="product-name"><a href="/pages/product/lecture-recall.html">Lecture Recall</a></div>
           <div class="product-meta">Wharton · 2023 – Present</div>
-          <div class="product-desc">Custom AI course chatbot built on a vector database of class transcripts. First hybrid RAG architecture in higher education. <a href="https://onlinelibrary.wiley.com/doi/10.1002/sta4.70109" target="_blank" rel="noopener" style="color: var(--cyan);">published paper</a></div>
-        </a>
+          <div class="product-desc">Wharton's course chatbot. Over 200 regular users, with exposure to roughly 1,200 students in fall 2026. Now offered as a plugin for ChatGPT. <a href="https://onlinelibrary.wiley.com/doi/10.1002/sta4.70109" target="_blank" rel="noopener">published paper</a></div>
+        </div>
 
-        <a href="pages/product/facelect.html" class="product-card">
+        <div class="product-card">
           <div class="product-card-accent accent-amber"></div>
-          <div class="product-name">Facelect</div>
+          <div class="product-name"><a href="/pages/product/facelect.html">Facelect</a></div>
           <div class="product-meta">Wharton · 2022 – Present</div>
-          <div class="product-desc">Private elections app, maintained and expanded through two releases. 2× usage growth.</div>
-        </a>
+          <div class="product-desc">Wharton's private elections app. Usage doubled from 2024 to 2025, over two releases and a $3k development budget. Democracy, but cheap.</div>
+        </div>
 
-        <a href="pages/product/attendance-class-recording.html" class="product-card">
+        <div class="product-card">
           <div class="product-card-accent accent-green"></div>
-          <div class="product-name">Attendance & Class Recording</div>
+          <div class="product-name"><a href="/pages/product/attendance-class-recording.html">Attendance &amp; Class Recording</a></div>
           <div class="product-meta">Wharton · 2022 – 2023</div>
-          <div class="product-desc">School-wide attendance system that shipped a feature the vendor now carries in their production app.</div>
-        </a>
+          <div class="product-desc">We went shopping for a vendor to replace our attendance app. They now ship a feature I designed, and half of the old app lives on as Class Recording Permissions.</div>
+        </div>
 
       </div>
     </section>
@@ -1171,19 +1175,19 @@
       </p>
       <div class="product-grid">
 
-        <a href="pages/project/adieu-active-directory.html" class="product-card">
+        <div class="product-card">
           <div class="product-card-accent accent-amber"></div>
-          <div class="product-name">ADIEU AD Migration</div>
-          <div class="product-meta">UPenn · 2023</div>
-          <div class="product-desc">Active Directory migration project across UPenn's infrastructure.</div>
-        </a>
+          <div class="product-name"><a href="/pages/project/adieu-active-directory.html">ADIEU AD Migration</a></div>
+          <div class="product-meta">Wharton · 2024 – Present</div>
+          <div class="product-desc">Wharton is saying goodbye to its Active Directory. I build the data pipelines that help front-of-house staff plan each machine's move.</div>
+        </div>
 
-        <a href="pages/project/stratacache-digital-marketing.html" class="product-card">
+        <div class="product-card">
           <div class="product-card-accent accent-pink"></div>
-          <div class="product-name">STRATACACHE Digital Marketing</div>
-          <div class="product-meta">STRATACACHE · 2019</div>
-          <div class="product-desc">Digital marketing initiative for enterprise tech company.</div>
-        </a>
+          <div class="product-name"><a href="/pages/project/stratacache-digital-marketing.html">STRATACACHE Digital Marketing</a></div>
+          <div class="product-meta">STRATACACHE · 2021 – 2022</div>
+          <div class="product-desc">Hired to lead content marketing. Ended up in the DNS. Conversions went from 58–59 in 2021 to 85–94 in Q1 and Q2 2022.</div>
+        </div>
 
       </div>
     </section>
@@ -1198,7 +1202,7 @@
         Keynotes, talks, and workshops on GenAI, RAG architecture, and building in the AI era.
       </p>
       <p style="font-size:13px; color: var(--muted); font-family: var(--mono); letter-spacing:0.04em; margin-bottom: 20px;">
-        6 talks · UPenn, DataPhilly, industry conferences
+        6 talks · Penn, Wharton, DataPhilly
       </p>
       <a href="pages/talks.html" style="font-family: var(--mono); font-size: 12px; color: var(--cyan); text-decoration: none; letter-spacing: 0.06em;">see talks →</a>
     </section>
@@ -1277,7 +1281,7 @@
         Lab notebook — essays, experiments, and product ideas on AI, agents, and building.
       </p>
       <p style="font-size:13px; color: var(--muted); font-family: var(--mono); letter-spacing:0.04em; margin-bottom: 20px;">
-        7 entries · essays, experiments, product ideas
+        6 entries · essays, experiments, product ideas
       </p>
       <a href="pages/ideas.html" style="font-family: var(--mono); font-size: 12px; color: var(--cyan); text-decoration: none; letter-spacing: 0.06em;">read ideas →</a>
     </section>
@@ -1290,14 +1294,11 @@
       <span>open to AI product roles &nbsp;·&nbsp; Philadelphia, PA</span>
     </div>
     <div class="footer-links">
-      <a href="pages/about.html">about</a>
-      <a href="pages/products.html">products</a>
-      <a href="pages/projects.html">projects</a>
-      <a href="pages/talks.html">talks</a>
-      <a href="pages/ideas.html">ideas</a>
-      <a href="mailto:brandon@lafving.com">email</a>
+      <a href="mailto:brandon@lafving.com">brandon@lafving.com</a>
     </div>
+    <div class="footer-copy">&copy; <span id="year">2026</span> Brandon Lafving</div>
   </footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 
 
   <script>
