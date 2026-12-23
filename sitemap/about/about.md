@@ -2,7 +2,7 @@ I grew up with, and still have, two drives:
 1. To compete, and
 2. To explore
 
-In high school, that meant I was a nationally ranked fencer (24th in Division I and 6th in junior men's épée, 1998)... who read a lot of books about magic. I was also painfully aware, as a middling chess player, of the moment when AI beat Гарри Каспаров (Garry Kasparov) at chess. It was May 1997. I was a freshman.
+In high school, that meant I was a nationally ranked fencer in the United States (24th in Division I and 6th in junior men's épée, 1998)... who read a lot of books about magic. I was also painfully aware, as a middling chess player, of the moment when AI beat Гарри Каспаров (Garry Kasparov) at chess. It was May 1997. I was a freshman.
 
 AI has bested humans at an increasingly impressive array of past-times and full-times. I'd be lying if I said I didn't feel a bit burned by that. 
 
